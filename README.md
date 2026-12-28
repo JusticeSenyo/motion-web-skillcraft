@@ -9,6 +9,7 @@ A Claude skill for two jobs: websites (live 3D and scroll video included) and mo
 - `examples/vague-prompt`: what the skill makes from "a website for a coffee shop", next to a typical generic version (`before.html`)
 - `examples/showpieces`: ten big effects to try (dots, wipe, falling page, exploded view, jelly cards, page road, flavour spin, photo tunnel, spiral gallery, letter door)
 - `examples/type`: four invented businesses, each with typefaces chosen from its own world, and the headline this skill never makes
+- `examples/film-vertical`: 16 second vertical film for an invented kente weaver, with its page and soundtrack script
 - `examples/video`: sample 10 second film, its source page, its soundtrack script and the renderer
 
 Render the video again:

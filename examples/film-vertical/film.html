@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>One cloth, 24 strips</title>
+<style>@font-face{font-family:Squada;src:url(squada.woff2)}body{margin:0;overflow:hidden;background:#111}canvas{display:block;height:100vh;margin:auto}</style>
+<canvas width="1080" height="1920"></canvas>
+<script type="module">
+const DURATION=16,cv=document.querySelector('canvas'),x=cv.getContext('2d'),W=1080,H=1920;
+// --- motion kit ---
+const clamp=v=>Math.min(1,Math.max(0,v)),on=(t,at,len)=>clamp((t-at)/len),mix=(a,b,k)=>a+(b-a)*k;
+const out=k=>1-(1-k)**4,inn=k=>k**3,both=k=>k<.5?8*k**4:1-(-2*k+2)**4/2;                    // arrive, leave, travel
+const over=k=>k<=0?0:k>=1?1:1-Math.exp(-7*k)*Math.cos(9*k)*(1-k);                           // goes a little too far, then settles
+const wind=k=>k<.32?-.16*Math.sin(k/.32*Math.PI/2):mix(-.16,1,inn((k-.32)/.68));             // pulls back first, then goes and hits
+const shake=(t,at,p)=>t<at?[0,0]:[Math.sin((t-at)*71)*p*Math.exp(-(t-at)*9),Math.cos((t-at)*83)*p*Math.exp(-(t-at)*9)];
+const alive=(t,s,a)=>Math.sin(t*1.1+s*2.4)*a;                                                // nothing ever stands quite still
+const SAFE=845;                                                                              // the apps cover the right edge
+function say(t,str,px,py,size,at,to,col){                                                    // a word comes up from behind its own baseline, and leaves twice as fast
+  const a=over(on(t,at,.55)),b=inn(on(t,to-.2,.2));if(t<at||b>=1)return;x.save();x.font=`${size}px Squada`;size*=Math.min(1,SAFE/x.measureText(str).width);x.font=`${size}px Squada`;x.fillStyle=col;x.beginPath();x.rect(0,py-size*.86,W,size*1.1);x.clip();x.fillText(str,px,py+(1-a)*size*1.15-b*size*1.2);x.restore()}
+// --- the cloth ---
+const G='#143d2b',Y='#f7c948',K='#17120d',R='#b8281c',C='#fff3d6';
+function strip(i,px,py,w,h,from=0){const u=w*1.15;x.save();x.beginPath();x.rect(px,py,w,h);x.clip();
+  for(let r=0;r*u<h+u;r++){const top=py+h-(r+1)*u,k=((r+i*(i%2?1:3))%4+4)%4;                  // blocks alternate, so neighbours never match
+    if(k%2){x.fillStyle=k===1?K:R;x.fillRect(px,top,w,u+1);x.fillStyle=Y;for(let j=0;j<4;j++)x.fillRect(px,top+u*(.1+j*.24),w,u*.09);if(k===1){x.fillStyle=G;x.fillRect(px+w*.32,top,w*.36,u+1);x.fillStyle=Y;x.fillRect(px+w*.44,top,w*.12,u+1)}}
+    else{x.fillStyle=k?G:Y;x.fillRect(px,top,w,u+1);x.fillStyle=k?Y:R;x.fillRect(px+w*.12,top,w*.1,u+1);x.fillRect(px+w*.78,top,w*.1,u+1);x.fillStyle=K;x.fillRect(px+w*.44,top,w*.12,u+1)}}
+  x.restore()}
+const ground=c=>{x.fillStyle=c;x.fillRect(-W,-H,W*3,H*3)};
+// --- shots. t is the film's own clock ---
+function cloth(t){ground(G);const N=24;let n=0;
+  for(let i=0;i<N;i++){const k=over(on(t,2+i*.055,.6)),w=mix(45.4,25,k),px=540+(i-11.5)*45-w/2;if(now>2+i*.055+.08)n++;
+    strip(i,px,-420+k*((i%2?150:20))+alive(t,i,6),w,1330)}
+  say(t,'This is not',84,1200,215,-.35,1.9,Y);say(t,'one cloth',84,1430,290,.6,1.95,Y);
+  if(t>2){x.fillStyle=Y;x.font='520px Squada';x.fillText(n,74,1490);const e=over(on(t,3.35,.5));if(t>3.35){x.save();x.beginPath();x.rect(540,1300,480,240);x.clip();x.font='170px Squada';x.fillText('strips',560,1490+(1-e)*190);x.restore()}}}
+function weave(t){ground(G);const L=310,S=460,s=(t-4.75)/.25,row=clamp(s/11)*760,fell=170+row;                 // one pass of the shuttle every half beat
+  x.fillStyle=Y;for(let i=0;i<24;i++)x.fillRect(L+6+i*(S-12)/23.2,0,5,1040);
+  strip(5,L,-900,S,900+fell);
+  x.fillStyle=K;x.fillRect(200,1016,680,46);x.fillStyle=R;x.fillRect(200,1016,680,10);
+  const p=s%1,dir=Math.floor(s)%2?1:-1;if(s>0&&s<11)for(let g=5;g>=0;g--){const q=both(clamp((p-g*.035)/.8)),cx=540+dir*mix(-1,1,q)*620;x.globalAlpha=g?.16:1;x.fillStyle=g?Y:C;x.beginPath();x.ellipse(cx,fell+26,120,26,0,0,7);x.fill();if(!g){x.fillStyle=R;x.fillRect(cx-44,fell+18,88,16)}}x.globalAlpha=1;
+  const d=both(on(t,6,.45));if(d){x.strokeStyle=C;x.lineWidth=8;x.beginPath();x.moveTo(540-S/2*d,1130);x.lineTo(540+S/2*d,1130);for(const e of[-1,1]){x.moveTo(540+e*S/2*d,1104);x.lineTo(540+e*S/2*d,1156)}x.stroke()}
+  say(t,'Each one woven',84,1310,170,4.85,7.4,Y);say(t,'ten centimetres',84,1470,170,5.9,7.45,Y)}
+function sew(t){ground(G);const hit=8.75,k=t<hit?wind(on(t,7.95,.8)):1,[sx,sy]=shake(t,hit,26);x.save();x.translate(sx,sy);const w=136;
+  for(let i=0;i<9;i++){const o=i-4,gap=mix(86,0,k);strip(i+3,540+o*(w+gap)-w/2,-500+(t<hit?alive(t,i,9)*(1-Math.max(0,k)):0),w,1540)}
+  if(t>hit)for(let i=0;i<8;i++){const d=both(on(t,hit+.12+i*.07,.75)),sxx=540+(i-3.5)*w;x.strokeStyle=C;x.lineWidth=6;x.beginPath();for(let y=0;y<1040*d;y+=26)x[y?'lineTo':'moveTo'](sxx+((y/26)%2?9:-9),y);x.stroke()}
+  x.restore();say(t,'sewn',84,1260,250,7.75,10.35,Y);say(t,'edge to edge',84,1450,205,hit,10.4,Y)}
+function loom(t){ground(K);const rise=out(on(t,10.5,1.1));x.fillStyle=R;x.beginPath();x.arc(620,mix(950,470,rise)+alive(t,1,5),300,0,7);x.fill();
+  x.fillStyle='#2a2018';x.beginPath();x.moveTo(-400,860);x.lineTo(1500,780);x.lineTo(1500,2600);x.lineTo(-400,2600);x.fill();
+  const d=out(on(t,10.7,.9));x.lineWidth=5;for(let i=0;i<22;i++){x.strokeStyle=i%5===2?R:Y;const a=[790+i*1.6,785],b=[-60+i*17,990+i*1.5];x.beginPath();x.moveTo(...a);x.lineTo(mix(a[0],b[0],d),mix(a[1],b[1],d));x.stroke()}   // the long warp, held by a stone
+  x.fillStyle=C;x.beginPath();x.roundRect(766,760,120,74,30);x.fill();
+  say(t,'by hand',84,1260,250,10.75,12.45,C);say(t,'in Bonwire',84,1470,250,11.35,12.5,C)}
+function name(t){ground(R);const k=over(on(t,13.1,.8));for(let i=0;i<9;i++)strip(i+2,i*120,1920-430*over(on(t,12.95+i*.04,.7))+alive(t,i,8),120.5,700);
+  say(t,'Adom',84,740,312,12.95,99,Y);say(t,'Weavers',84,1025,312,13.2,99,Y);say(t,'Come and see one being made',84,1160,86,13.9,99,Y)}
+// --- the camera joins the shots: [starts, picture] ---
+const slot=(f,t,px,py)=>{x.save();x.translate(px,py);x.beginPath();x.rect(0,0,W,H);x.clip();f(t);x.restore()};
+function frame(t){x.setTransform(1,0,0,1,0,0);
+  if(t<4.75){const k=inn(on(t,4.35,.4)),z=1+on(t,0,2)*.05+k*13;x.save();const cx=mix(540,562,k),cy=mix(700,460,k);x.translate(540,mix(700,960,k));x.scale(z,z);x.translate(-cx,-cy);cloth(t);x.restore()}   // dive into one strip
+  else if(t<7.55){const k=out(on(t,4.75,.45)),z=mix(1.9,1,k);x.save();x.translate(540,700);x.scale(z,z);x.translate(-540,-700);weave(t);x.restore()}
+  else if(t<10.4){const k=out(on(t,7.55,.5)),z=mix(2.6,1,k);x.save();x.translate(540,500);x.scale(z,z);x.translate(-540,-500);sew(t);x.restore()}
+  else if(t<10.75){const k=both(on(t,10.4,.35))*1.0;slot(sew,Math.min(t,10.39),-W*k,0);slot(loom,t,W*(1-k),0)}                                   // whip across
+  else if(t<12.6)loom(t);
+  else{const k=inn(on(t,12.6,.4));if(k<1){loom(12.59);x.save();x.beginPath();x.arc(620,470,300+k*1800,0,7);x.clip();name(t);x.restore()}else name(t)}}   // the sun opens into the last card
+// real motion blur: several moments of one frame laid over each other, only where something is fast
+const fast=[[1.85,3.6],[4.3,5.2],[7.5,9],[10.38,10.8],[12.6,13.4]],buf=new OffscreenCanvas(W,H),bx=buf.getContext('2d');
+let now=0;window.seek=t=>{now=t=clamp(t/DURATION)*DURATION;const n=fast.some(([a,b])=>t>=a&&t<=b)?8:1;if(n===1)return frame(t);
+  bx.globalAlpha=1;for(let i=0;i<n;i++){frame(t+i/n/60);bx.globalAlpha=1/(i+1);bx.drawImage(cv,0,0)}x.setTransform(1,0,0,1,0,0);x.drawImage(buf,0,0)};
+await document.fonts.load('100px Squada');seek(0);window.READY=true;
+if(!navigator.webdriver){const s=performance.now();(function play(n){seek(Math.max(0,n-s)/1000%DURATION);requestAnimationFrame(play)})(s)}
+</script></html>

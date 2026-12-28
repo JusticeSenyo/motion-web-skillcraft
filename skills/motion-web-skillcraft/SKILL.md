@@ -20,7 +20,8 @@ This file is the path. Read a reference file only when its step comes:
 | `references/showpieces.md` | one big effect people will remember (dots, wipe, falling page, tunnel, letter door and more) might suit the idea |
 | `references/details.md` | adding one or two finishing details |
 | `references/prebuilt.md` | a ready-made part would save time (chart, menu, gallery, page section), or the person asks for one |
-| `references/motion-video.md` | building a video |
+| `references/motion-craft.md` | planning any video: script, pictures, rules of movement, the effects by name, the movement kit |
+| `references/motion-video.md` | building a video: format, renderer, sound |
 | `scripts/site-probe.js`, `find-fonts.mjs`, `type-sheet.html`, `slop-check.js`, `render.mjs` | reading a live site's design, finding and comparing typefaces, checking a finished page, rendering a video |
 
 ## 1. Website or video?
@@ -128,6 +129,7 @@ Look at real pictures of the work, not only the code. Fix what you see, and say 
 - [ ] The unslop pass in section 5 is done, the automatic check is answered, and the swap test holds
 
 **Video**: the contact sheet, the first frame, both sides of every cut, and the last second.
+- [ ] The script holds without effects, every phrase has its own picture, and three or four effects at most, each with a reason (`motion-craft.md`)
 - [ ] First frame is not empty; no blank frame at a cut
 - [ ] Every line can be read at its speed; nothing collides or leaves the frame
 - [ ] Size, length, frame rate and sound confirmed with `ffprobe`
@@ -139,4 +141,4 @@ Hand over the working link or file, one line on the idea behind it, and anything
 
 ## Credits
 
-Written for this skill, building on ideas from UI UX Pro Max by Next Level Builder (MIT) and Motion Design Skill by LottieFiles (MIT). The list of seven details follows a reel by @li.on.ai on Instagram; the eight unslop edits follow one by @pierredelcourr. The list of prebuilt libraries follows a reel by @bendoescareer, and the ten showpieces one by @ryannaghib. The 3D forms were learned by watching sites, among them the gallery at motionsites.ai; none of its prompts or code are used. The code is our own. three.js and matter.js are MIT. GSAP is free, including for commercial sites, under its own no-charge licence.
+Written for this skill, building on ideas from UI UX Pro Max by Next Level Builder (MIT) and Motion Design Skill by LottieFiles (MIT). The list of seven details follows a reel by @li.on.ai on Instagram; the eight unslop edits follow one by @pierredelcourr. The list of prebuilt libraries follows a reel by @bendoescareer, and the ten showpieces one by @ryannaghib. The motion craft was learned by watching films by @charles.unemployed (the effects by name), EarnEdits, Motion Lab, Jonny Dcruz, Kaloyan, We Create, Miracle, Divyansh and Sultan. The 3D forms were learned by watching sites, among them the gallery at motionsites.ai; none of its prompts or code are used. The code is our own. three.js and matter.js are MIT. GSAP is free, including for commercial sites, under its own no-charge licence.
