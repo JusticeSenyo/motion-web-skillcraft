@@ -42,12 +42,20 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 // 0 when the section top reaches the viewport top, 1 when its bottom reaches the viewport bottom
 const progress=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))};
 const seen=el=>{const r=el.getBoundingClientRect();return r.bottom>-innerHeight*.5&&r.top<innerHeight*1.5};
-const jobs=[];let raf=0,last=0;                       // each job(dt) returns true while it still needs frames
-const tick=now=>{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;let busy=false;for(const j of jobs)if(j(dt))busy=true;raf=busy?requestAnimationFrame(tick):0};
+const jobs=[];let raf=0,last=0,snap=false;            // each job(dt) returns true while it still needs frames
+const run=dt=>{let busy=false;for(const j of jobs)if(j(dt))busy=true;return busy};
+const tick=now=>{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;const busy=run(dt);snap=false;raf=busy?requestAnimationFrame(tick):0};
 const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
-addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);calm.addEventListener('change',wake);
-// frame-rate independent smoothing; snaps under reduced motion
-const ease=(cur,to,dt,k=9)=>calm.matches||Math.abs(to-cur)<.0004?to:cur+(to-cur)*(1-Math.exp(-k*dt));
+// last line of every ResizeObserver: draws at the new size before the browser paints, so nothing flashes or lags behind
+const redraw=()=>{snap=true;run(0);snap=false;wake()};
+addEventListener('scroll',wake,{passive:true});calm.addEventListener('change',wake);
+// frame-rate independent smoothing; jumps straight there under reduced motion and while the window changes size
+const ease=(cur,to,dt,k=9)=>calm.matches||snap||Math.abs(to-cur)<.0004?to:cur+(to-cur)*(1-Math.exp(-k*dt));
+{ // a new width, or a turned phone: keep the reader at the same place. A phone's address bar sliding away is not a new size
+let place=null,w=innerWidth,h=innerHeight,hold=0;
+addEventListener('scroll',()=>{if(performance.now()<hold)return;const e=scrollY>40&&document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('section,article,footer'),r=e&&e.getBoundingClientRect();place=e?[e,(innerHeight/2-r.top)/r.height]:null},{passive:true});
+addEventListener('resize',()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<150)return wake();w=innerWidth;h=innerHeight;hold=performance.now()+300;
+  if(place&&!document.activeElement?.matches('input,textarea')){const r=place[0].getBoundingClientRect();scrollBy({top:r.top+place[1]*r.height-innerHeight/2,behavior:'instant'})}snap=true;wake()})}
 ```
 
 **Interface motion**: hover and press respond within 100–150 ms; menus and cards 200–350 ms; dialogs 300–400 ms. Arrive decelerating, leave accelerating and about a third faster. Stagger lists 30–60 ms, under 500 ms in all. Animate `transform` and `opacity` only. Let a new action interrupt a running one. Font-width animation re-lays out text each frame: fine in a video, only for one short moment on a page.

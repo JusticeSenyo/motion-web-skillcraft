@@ -54,7 +54,7 @@ The code below covers all seven; copy only the parts you use. It needs the loop 
 ```
 
 ```js
-// uses calm, seen, ease, jobs, wake, progress from website.md
+// uses calm, seen, ease, jobs, wake, redraw, progress from website.md
 const $$=(q,r=document)=>[...r.querySelectorAll(q)],clamp=x=>Math.min(1,Math.max(0,x)),mouse=matchMedia('(hover:hover) and (pointer:fine)');
 // 1 handover: --p is 0 as the section's top enters the screen, 1 when it reaches the top. Rows of pixels drop away as it lands
 for(const e of $$('.over .pixels'))e.innerHTML='<i></i>'.repeat(64);

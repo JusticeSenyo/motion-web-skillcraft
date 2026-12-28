@@ -26,7 +26,7 @@ const at=(K,p)=>{let i=1;while(i<K.length-1&&p>K[i][0])i++;const a=K[i-1],b=K[i]
 let cur=progress(sec),dirty=true,K=wide;
 const size0=new T.Box3().setFromObject(world).getSize(new T.Vector3()).y||1;
 new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,w<760?1.5:2));r.setSize(w,h,false);
-  c.aspect=w/h;c.updateProjectionMatrix();K=w/h<.95?tall:wide;dirty=true;wake()}).observe(cv);
+  c.aspect=w/h;c.updateProjectionMatrix();K=w/h<.95?tall:wide;dirty=true;redraw()}).observe(cv);
 const pose=p=>{const [,spin,tilt,size,side,up]=at(K,p),vh=2*c.position.z*Math.tan(c.fov*Math.PI/360);
   world.scale.setScalar(size*vh/size0);world.rotation.set(tilt,spin,0);world.position.set(side*vh*c.aspect,up*vh,0)};
 jobs.push(dt=>{if(!seen(sec)||document.hidden)return false;const to=calm.matches?0:progress(sec),was=cur;cur=ease(cur,to,dt);
@@ -72,7 +72,7 @@ What makes the good ones work is not the 3D. It is **one thing, huge, in a world
 The HTML is the sticky stage from website.md: one child of `.words` per act, each `150svh` tall and the last one `100svh`, with its text in an inner box one screen tall. The name is an `h1` inside `.stick`, before the canvas. This code replaces the single-object `K`, `at` and `jobs` above; keep the renderer, camera and light.
 
 ```js
-// uses calm, seen, ease, jobs, wake from website.md
+// uses calm, seen, ease, jobs, wake, redraw from website.md
 const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>(x=clamp(x))*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
 const sec=document.querySelector('.stage'),cv=sec.querySelector('canvas'),acts=[...sec.querySelectorAll('.words>*')];
 // where we are, in acts: 1.5 is halfway from the second to the third. Each act holds still for a while, then changes over
@@ -98,7 +98,7 @@ show=a=>{const w=cv.clientWidth,h=cv.clientHeight,small=w/h<.95,[x,y,size,spin,t
   world.updateMatrixWorld();
   for(const g of tags){v.copy(g.p).applyMatrix4(world.matrixWorld).project(c);g.e.style.opacity=clamp(1-Math.abs(a-g.act)*7);g.e.style.transform=`translate(${Math.min((v.x+1)/2*w+84,w-g.e.offsetWidth-12)}px,${(1-v.y)/2*h-13}px)`}
   r.render(s,c)};
-dirty=true;wake();   // also set dirty and wake() in the ResizeObserver
+dirty=true;wake();   // also set dirty=true and call redraw() in the ResizeObserver
 ```
 
 ```css

@@ -27,7 +27,7 @@ Number 4, and the 3D set-up for number 7, are in `live-3d.md`.
 - With reduced motion there is one good still picture.
 - Real photos of the business, sized for the place they appear in (300 to 600 px wide in a tunnel or spiral).
 
-All code below uses `calm`, `progress`, `seen`, `ease`, `jobs` and `wake` from `website.md`, plus:
+All code below uses `calm`, `progress`, `seen`, `ease`, `jobs` and `wake`, `redraw` from `website.md`, plus:
 
 ```js
 const $$=(q,r=document)=>[...r.querySelectorAll(q)],clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -43,7 +43,7 @@ for(const cv of $$('.dots')){const cx=cv.getContext('2d'),im=new Image();let n=0
     const k=Math.min(W/im.width,H/im.height),w=im.width*k,h=im.height*k;cx.clearRect(0,0,W,H);cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);const p=cx.getImageData(0,0,W,H).data,spots=[];
     for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=(y*W+x)*4,light=(p[i]+p[i+1]+p[i+2])/765;if(p[i+3]>120&&Math.random()<.06+light*.6)spots.push(x,y,(255<<24)|(p[i+2]<<16)|(p[i+1]<<8)|p[i])}
     n=spots.length/3;A=new Float32Array(n*6);col=new Int32Array(n);for(let i=0;i<n;i++){A[i*6]=A[i*6+2]=spots[i*3];A[i*6+1]=A[i*6+3]=spots[i*3+1];col[i]=spots[i*3+2]}   // home x, y, now x, y, speed x, y
-    img=cx.createImageData(W,H);buf=new Int32Array(img.data.buffer);dirty=true;wake()};
+    img=cx.createImageData(W,H);buf=new Int32Array(img.data.buffer);dirty=true;redraw()};
   im.onload=()=>new ResizeObserver(make).observe(cv);im.src=cv.dataset.src;
   cv.addEventListener('pointermove',e=>{if(calm.matches)return;const r=cv.getBoundingClientRect(),k=W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;pvx=clamp(x-mx,-60,60);pvy=clamp(y-my,-60,60);mx=x;my=y;moved=1;wake()});
   jobs.push(()=>{if(!n||!seen(cv)||!(moved||dirty))return false;let busy=false;const R=W*.09,R2=R*R;buf.fill(0);
@@ -66,7 +66,7 @@ for(const cv of $$('.dots')){const cx=cv.getContext('2d'),im=new Image();let n=0
 ```js
 for(const box of $$('.wipe')){const cv=box.querySelector('canvas'),cx=cv.getContext('2d'),b=box.querySelector('button'),im=new Image();let trail=[],full=0,to=0,dirty=true;
   const spot=(x,y,r,a)=>{const g=cx.createRadialGradient(x,y,r*.72,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()};
-  im.onload=()=>new ResizeObserver(()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;dirty=true;wake()}).observe(cv);im.src=cv.dataset.top;
+  im.onload=()=>new ResizeObserver(()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;dirty=true;redraw()}).observe(cv);im.src=cv.dataset.top;
   const at=e=>{const r=cv.getBoundingClientRect(),p={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,life:1},l=trail.at(-1),n=l&&l.life>.8?Math.ceil(Math.hypot(p.x-l.x,p.y-l.y)/.02):1;
     for(let i=1;i<=n;i++)trail.push(l&&n>1?{x:l.x+(p.x-l.x)*i/n,y:l.y+(p.y-l.y)*i/n,life:1}:p);wake()};
   cv.addEventListener('pointermove',at);cv.addEventListener('pointerdown',at);
@@ -184,7 +184,7 @@ for(const s of $$('.tunnel')){const tube=s.querySelector('.tube'),P=s.dataset.pi
 ```js
 for(const s of $$('.spiral')){const t=document.createElement('div');t.className='turn';t.append(...s.children);s.append(t);const L=$$('img',t),n=L.length;let pos=0,to=0,down=null,v=0,first=true;for(const e of L)e.draggable=false;
   s.addEventListener('pointerdown',e=>{down={x:e.clientX,to};v=0});addEventListener('pointermove',e=>{if(!down)return;const n=down.to-(e.clientX-down.x)/90;v=n-to;to=n;wake()});addEventListener('pointerup',()=>{if(down){to+=v*8;down=null;wake()}});addEventListener('pointercancel',()=>down=null);
-  s.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){to+=d;e.preventDefault();wake()}});new ResizeObserver(()=>{first=true;wake()}).observe(s);
+  s.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){to+=d;e.preventDefault();wake()}});new ResizeObserver(()=>{first=true;redraw()}).observe(s);
   jobs.push(dt=>{if(!first&&(pos===to||!seen(s)))return false;pos=ease(pos,to,dt,6);first=false;const r=Math.min(s.clientWidth*.36,430),step=s.clientHeight*.075;
     L.forEach((e,i)=>{const k=(((i-pos)%n)+n*1.5)%n-n/2,a=k*.72;e.style.transform=`translateY(${k*step}px) rotateY(${a}rad) translateZ(${r}px)`;e.style.opacity=.42+.58*clamp((Math.cos(a)+.35)/.7)});return pos!==to});
 }
@@ -202,7 +202,7 @@ for(const s of $$('.spiral')){const t=document.createElement('div');t.className=
 document.fonts.ready.then(()=>{for(const s of $$('.door')){const v=s.querySelector('svg'),pic=s.querySelector('img'),ins=s.querySelector('.inside'),id='m'+Math.random().toString(36).slice(2);let c=progress(s),W,H,x,y,first=true;
   v.innerHTML=`<mask id="${id}" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><text text-anchor="middle">${s.dataset.word}</text></mask><rect width="100%" height="100%" fill="var(--paper)" mask="url(#${id})"/>`;const t=v.querySelector('text');
   new ResizeObserver(()=>{W=v.clientWidth;H=v.clientHeight;t.removeAttribute('transform');t.style.fontSize='100px';t.style.fontSize=100*W*.86/t.getComputedTextLength()+'px';t.setAttribute('x',W/2);t.setAttribute('y',H/2);
-    const b=t.getExtentOfChar(+s.dataset.into),f=parseFloat(t.style.fontSize);t.setAttribute('y',H/2+f*.35);x=b.x+b.width/2;y=H/2;first=true;wake()}).observe(v);
+    const b=t.getExtentOfChar(+s.dataset.into),f=parseFloat(t.style.fontSize);t.setAttribute('y',H/2+f*.35);x=b.x+b.width/2;y=H/2;first=true;redraw()}).observe(v);
   jobs.push(dt=>{if(!W||!seen(s))return false;const to=calm.matches?0:progress(s),was=c;c=ease(c,to,dt,8);if(c===was&&!first)return c!==to;first=false;const p=clamp(c/.72),k=Math.pow(160,p*p);
     t.setAttribute('transform',`translate(${x+(W/2-x)*p} ${y}) scale(${k}) translate(${-x} ${-y})`);v.style.visibility=p>=1?'hidden':'';pic.style.transform=`scale(${1.18-.18*p})`;ins.style.opacity=calm.matches?1:clamp((c-.7)/.12);return c!==to})}wake()});
 ```

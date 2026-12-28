@@ -38,17 +38,17 @@ if(!navigator.webdriver){const s=performance.now();(function play(n){seek(Math.m
 
 GSAP works too: build one timeline with `paused:true` and let `seek` call `tl.seek(t,false)`. For 3D, render the three.js scene inside `seek` with `preserveDrawingBuffer:true`.
 
-**Renderer.** Copy `scripts/render.mjs` next to the page, run `npm i playwright-core`, and have ffmpeg and a Chromium (`CHROME=/path/to/chrome`). Run it from the folder that holds the page:
+**Renderer.** It needs `npm i playwright-core` in the working folder, ffmpeg, and Chrome or Edge, which it finds itself (`node SKILL/scripts/check-setup.mjs` says what is missing). `SKILL` is this skill's folder. Run it from the folder that holds the page:
 
 ```bash
-node render.mjs page.html out.mp4 1920 1080 30 10 track.wav   # width height fps seconds [audio]; without .mp4 it writes stills
+node SKILL/scripts/render.mjs page.html out.mp4 1920 1080 30 10 track.wav   # width height fps seconds [audio]; without .mp4 it writes stills
 ```
 
 **Look before the full render**: 4 stills a second, tiled into one picture, then read it like a comic.
 
 ```bash
-node render.mjs page.html look 960 540 4 10
-ffmpeg -y -pattern_type glob -i 'look/*.jpg' -vf "scale=380:-1,tile=5x8:padding=4" -frames:v 1 sheet.jpg
+node SKILL/scripts/render.mjs page.html look 960 540 4 10
+ffmpeg -y -framerate 1 -i look/%04d.jpg -vf "scale=380:-1,tile=5x8:padding=4" -frames:v 1 sheet.jpg
 ```
 
 **Sound**: use the person's track or voiceover, or a simple score you synthesise with hits on the cuts. Never use a commercial song without a licence they hold. Aim for about −14 LUFS with peaks under −1 dB, fade the end, and check with `ffmpeg -i out.mp4 -af ebur128=peak=true -f null -`.

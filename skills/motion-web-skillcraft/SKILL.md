@@ -15,6 +15,7 @@ This file is the path. Read a reference file only when its step comes:
 | `references/research.md` | a new site or film needs its style: what to study, how to choose |
 | `references/type.md` | choosing typefaces, for every site and film, before any heading is set |
 | `references/website.md` | building any website: page structure, the scroll loop, rules |
+| `references/responsive.md` | building any website, **before the layout**: the phone version comes first, and the page holds at any size, however fast it is resized |
 | `references/live-3d.md` | the main movement is 3D: product stage, several acts, models, light |
 | `references/scroll-film.md` | the main movement is footage tied to scroll |
 | `references/showpieces.md` | one big effect people will remember (dots, wipe, falling page, tunnel, letter door and more) might suit the idea |
@@ -22,7 +23,9 @@ This file is the path. Read a reference file only when its step comes:
 | `references/prebuilt.md` | a ready-made part would save time (chart, menu, gallery, page section), or the person asks for one |
 | `references/motion-craft.md` | planning any video: script, pictures, rules of movement, the effects by name, the movement kit |
 | `references/motion-video.md` | building a video: format, renderer, sound |
-| `scripts/site-probe.js`, `find-fonts.mjs`, `type-sheet.html`, `slop-check.js`, `render.mjs` | reading a live site's design, finding and comparing typefaces, checking a finished page, rendering a video |
+| `scripts/site-probe.js`, `find-fonts.mjs`, `type-sheet.html`, `slop-check.js`, `resize-check.mjs`, `render.mjs`, `check-setup.mjs` | reading a live site's design, finding and comparing typefaces, checking a finished page, checking it at every size, rendering a video, seeing what is missing on this computer |
+
+**Tools and the computer.** Paths above are inside this skill's own folder; run the tools from the project's folder with their full path, in quotes. They work on Windows, macOS and Linux and find Chrome or Edge themselves. Run `check-setup.mjs` before the first check or render. If something is missing, tell the person in one line what it is for and the command to get it, ask before installing it, and carry on with what works without it. On Windows, Python may be `py` or `python`, and `NAME=value command` does not work in PowerShell.
 
 ## 1. Website or video?
 
@@ -51,7 +54,7 @@ Say the choice in one line as you start, so a wrong guess costs seconds: "I'm ma
 3. **Research** the field on real, live sites (`research.md`). For a video, study films and posts in the same way.
 4. **Offer three directions** that truly differ, one recommended (`guide.md`, part 2).
 5. **Write the decision card** (`research.md`, section 8) and the five lines in section 4 below.
-6. **Build** the first screen and one moving scene, show it, ask what to keep and what bothers them (`guide.md`, part 3), then finish.
+6. **Build** the first screen and one moving scene, on a phone first and then wide (`responsive.md`), show both side by side, ask what to keep and what bothers them (`guide.md`, part 3), then finish.
 7. **Take away** (section 5) and **check** (section 6).
 
 **How much of this?** Match it to the person. "Just build it", "surprise me" or no answer: skip the questions, research, take your own recommendation, and tell them the idea and your biggest assumption in one line. A small change to an existing page: none of it, make the change. Never make them wait on a question when the work can go on.
@@ -132,7 +135,9 @@ Also out unless asked for: a heading that mixes italics or colours, a font picke
 
 Look at real pictures of the work, not only the code. Fix what you see, and say what you could not test.
 
-**Website**: screenshots at 1440, 768 and 390 px wide, at eight or more scroll positions, plus one run with reduced motion.
+**Website**: screenshots at 390, 768 and 1440 px wide and of a phone on its side, at eight or more scroll positions, plus one run with reduced motion. Judge the phone first.
+- [ ] The phone version is as good as the wide one or better: its own composition, its own touch version of every hover, nothing merely shrunk or missing
+- [ ] `scripts/resize-check.mjs` passes: 320 to 2560 px, and a window resized as fast as possible, with every canvas and 3D scene following in the same frame
 - [ ] Every heading is one typeface, one style, one colour, and the typeface has a reason that names the subject
 - [ ] No text over busy picture, under the header, or cut off
 - [ ] The picture and the words tell the same thing at the same moment
