@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#3d0a16}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=T.ACESFilmicToneMapping;document.body.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color('#3d0a16');s.fog=new T.Fog('#3d0a16',16,46);
+const c=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);
+s.add(new T.HemisphereLight('#ffd9a0','#5a0b1c',1.1));const k=new T.DirectionalLight('#fff0d0',3.2);k.position.set(-9,12,-6);s.add(k);
+const N=92,G=.42,m=new T.InstancedMesh(new T.CylinderGeometry(.15,.15,1,14),new T.MeshStandardMaterial({roughness:.45,metalness:.05}),N*N);s.add(m);
+const lo=new T.Color('#7a1228'),hi=new T.Color('#f7b500'),q=new T.Color(),d=new T.Object3D(),D=5;
+window.seek=t=>{const u=t/D;let i=0;
+ for(let a=0;a<N;a++)for(let b=0;b<N;b++){const x=(a-N/2)*G,z=(b-N/2)*G,R=Math.hypot(x,z),front=u*24;
+  const env=Math.exp(-(((R-front)/5)**2)),amp=env*(.5+.5*Math.cos((R-front)*1.9))*2.4/(1+R*.05);
+  d.position.set(x,amp/2-.5,z);d.scale.set(1,1+amp,1);d.updateMatrix();m.setMatrixAt(i,d.matrix);m.setColorAt(i,q.lerpColors(lo,hi,Math.min(1,amp/1.5)));i++}
+ m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;
+ const e=u*u*(3-2*u),an=.5+e*.9,ra=9+e*9;c.position.set(Math.sin(an)*ra,3.2+e*8,Math.cos(an)*ra);c.lookAt(0,0,0);r.render(s,c)};
+seek(0);window.READY=true;
+</script>

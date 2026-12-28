@@ -1,0 +1,59 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Tamber film</title>
+<style>
+@font-face{font-family:Anybody;src:url(anybody.woff2);font-weight:100 900;font-stretch:50% 150%}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#3d0a16}
+svg{display:block;width:100vw;height:100vh}text{font-family:Anybody;font-weight:800}
+</style>
+<svg id="v" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
+<script type="module">
+// Every pixel is a pure function of t. 120 BPM: one beat = 0.5 s. Scenes cut on beats: 0 / 3 / 6.5 / 10.
+const $=(h,p=document.getElementById('v'))=>{p.insertAdjacentHTML('beforeend',h);return p.lastElementChild};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,on=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-(1-x)**4,inn=x=>x**3,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,back=x=>1+2.2*(x-1)**3+1.2*(x-1)**2;
+const beat=t=>Math.exp(-((t%.5+.5)%.5)*9);                         // 1 on the beat, decays before the next
+const G='#f7b500',O='#3d0a16',R='#c2213b',P='#fff3d1';
+const bg=$(`<rect width="1920" height="1080"/>`);
+// scene 1: the word as an equaliser
+const s1=$('<g/>'),word='TAMBER'.split('').map(ch=>$(`<g><text font-size="330" text-anchor="middle">${ch}</text></g>`,s1));
+// scene 2: a ring of 72 slats seen from above
+const wipe=$(`<circle cx="1490" cy="540"/>`);
+const s2=$('<g/>'),N=72,bars=Array.from({length:N},()=>$(`<rect rx="7" width="14"/>`,s2)),core=$(`<circle fill="${G}"/>`,s2);
+const line=(txt,y,size)=>{const g=$('<g/>');const id='c'+y;g.innerHTML=`<clipPath id="${id}"><rect x="0" y="${y-size}" width="1920" height="${size*1.28}"/></clipPath><g clip-path="url(#${id})"><text x="130" y="${y}" font-size="${size}" style="font-stretch:112%">${txt}</text></g>`;return g};
+const l1=line('No front.',440,112),l2=line('No back.',578,112),l3=line('No bad seat.',716,112);
+// scene 3: slats line up into the speaker
+const s3=$('<g/>'),lid=$(`<rect rx="26"/>`,s3),base=$(`<rect rx="26"/>`,s3),sl=Array.from({length:19},()=>$(`<rect rx="9" width="18"/>`,s3));
+const name=$(`<text x="150" y="570" font-size="190" fill="${O}">Tamber</text>`),tag=$(`<text x="154" y="668" font-size="56" fill="${O}" style="font-weight:600">Sound in the round</text>`);
+const set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const lineAt=(g,t,a,b)=>{const y=(1-out(on(t,a,.5)))*150-inn(on(t,b,.3))*150;g.lastElementChild.firstElementChild.setAttribute('transform',`translate(0 ${y})`)};
+
+window.seek=t=>{
+ // --- grounds: gold wipes up as a circle at 3.0, gold floods at 6.5
+ bg.setAttribute('fill',t<3?G:t<6.5?O:G);
+ const dark=inn(on(t,2.62,.38));wipe.style.display=t>=2.62&&t<3?'':'none';set(wipe,{r:1700*dark,fill:O});
+ // --- scene 1, 0-3
+ s1.style.display=t<3?'':'none';
+ if(t<3){const leave=inn(on(t,2.6,.4));
+  const st=word.map((_,i)=>{const inn_=out(on(t,-.16+i*.07,.55)),w=.5+.5*Math.sin(t*Math.PI*2-i*1.05);return{inn_,wd:mix(58,150,w*on(t,.5,.5)),h:mix(1,1.55,w*on(t,.5,.5))}});
+  word.forEach((g,i)=>g.firstElementChild.style.fontStretch=st[i].wd+'%');
+  const adv=word.map(g=>g.firstElementChild.getComputedTextLength()+14),tot=adv.reduce((a,b)=>a+b),k=Math.min(1,1640/tot);let x=960-tot*k/2;
+  word.forEach((g,i)=>{const o=st[i],cx=x+adv[i]*k/2;x+=adv[i]*k;const y=665+(1-o.inn_)*560;
+   g.setAttribute('transform',`translate(${cx} ${y}) scale(${k} ${o.h*(1-leave)*(1+.05*beat(t))})`);g.firstElementChild.setAttribute('fill',O)})}
+ // --- scene 2, 3-6.5
+ const u=t-3;s2.style.display=t>=2.8&&t<6.5?'':'none';
+ if(u>=-.2&&u<3.5){const go=out(on(u,0,.7)),shut=inn(on(u,3.1,.4)),cx=1490,cy=540;
+  bars.forEach((b,i)=>{const a=i/N*360,wave=.5+.5*Math.sin(i/N*Math.PI*12-u*7),len=(70+150*wave*beat(u+.02)+50*wave)*go*(1-shut),r=mix(40,230,go)*(1-shut);
+   set(b,{height:Math.max(0,len),x:-7,y:r,transform:`translate(${cx} ${cy}) rotate(${a+u*14})`,fill:i%2?R:P})});
+  set(core,{cx,cy,r:Math.max(0,(120+34*beat(u))*back(on(u,-.2,.45)))+1700*inn(on(u,3.12,.38))})}
+ for(const[g,a]of[[l1,3.5],[l2,4],[l3,4.5]]){g.style.display=t>=3&&t<6.5?'':'none';g.setAttribute('fill',P);lineAt(g,t,a-.04,6.05+(a-3.5)*.12)}
+ // --- scene 3, 6.5-10
+ const w=t-6.5,d=w>=-.12?'':'none';for(const e of[s3,name,tag])e.style.display=d;
+ if(w>=-.12){const cx=1460,top=250,H=560,W=430;
+  sl.forEach((b,i)=>{const q=i/18*2-1,g=out(on(w,-.12+Math.abs(q)*.22,.6)),x=cx+Math.sin(q*Math.PI/2)*W*.47,settle=w<1.5?0:Math.sin(w*Math.PI*2-Math.abs(q)*3)*.5+.5;
+   const h=H*g;set(b,{x:x-9,y:top+(H-h)/2,height:h,fill:R,transform:`translate(${(1-g)*q*520} 0)`,opacity:1-.28*settle*on(w,1.5,.5)*(1-on(w,3,.4))})});
+  const c=out(on(w,.55,.45));set(lid,{x:cx-W/2-12,width:W+24,height:66,y:top-58-(1-c)*420,fill:O});set(base,{x:cx-W/2-12,width:W+24,height:66,y:top+H-8+(1-c)*420,fill:O});
+  const z=out(on(w,.95,.7));name.style.fontStretch=mix(50,122,z)+'%';name.setAttribute('opacity',on(w,.95,.12));
+  const y=out(on(w,1.5,.5));tag.setAttribute('transform',`translate(0 ${(1-y)*40})`);tag.setAttribute('opacity',y)}
+};
+await document.fonts.load('800 100px Anybody');seek(0);window.READY=true;
+if(!navigator.webdriver){const s=performance.now();(function p(n){seek(((n-s)/1000)%10);requestAnimationFrame(p)})(s)}  // open in a browser to preview
+</script>
