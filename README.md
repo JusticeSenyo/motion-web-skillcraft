@@ -11,11 +11,9 @@ Inside Claude Code, type these two lines, one after the other:
 
 Then type `/reload-plugins` or start a new session. Ask for a website or a video in your own words and it starts by itself, or call it with `/motion-web-skillcraft:motion-web-skillcraft`. Its first reply is a few quick questions, and it opens with "Motion web skillcraft". If a page is built without that line, the skill was not used: call it by name. Say "you choose" to skip the questions.
 
-**Get a newer version**, inside Claude Code:
+**Get a newer version**, in a normal terminal, then start a new Claude Code session:
 
-    /plugin marketplace update motion-web-skillcraft
-    /plugin update motion-web-skillcraft@motion-web-skillcraft
-    /reload-plugins
+    claude plugin update motion-web-skillcraft@motion-web-skillcraft
 
 **What to have on the computer** (Windows, macOS or Linux):
 
