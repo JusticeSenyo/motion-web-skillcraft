@@ -17,6 +17,7 @@ This file is the path. Read a reference file only when its step comes:
 | `references/live-3d.md` | the main movement is 3D: product stage, several acts, models, light |
 | `references/scroll-film.md` | the main movement is footage tied to scroll |
 | `references/details.md` | adding one or two finishing details |
+| `references/prebuilt.md` | a ready-made part would save time (chart, menu, gallery, page section), or the person asks for one |
 | `references/motion-video.md` | building a video |
 | `scripts/site-probe.js`, `slop-check.js`, `render.mjs` | reading a live site's design, checking a finished page, rendering a video |
 
@@ -52,7 +53,7 @@ Say the choice in one line as you start, so a wrong guess costs seconds: "I'm ma
 
 **How much of this?** Match it to the person. "Just build it", "surprise me" or no answer: skip the questions, research, take your own recommendation, and tell them the idea and your biggest assumption in one line. A small change to an existing page: none of it, make the change. Never make them wait on a question when the work can go on.
 
-**One site, few tools.** This skill holds far more than any site should use: one main movement, at most two details, one way of joining sections. Choose because of the concept, never because it is here. Do not reuse the look of an earlier project or of the examples.
+**One site, few tools.** This skill holds far more than any site should use: one main movement, at most two details, one way of joining sections. Choose because of the concept, never because it is here. Ready-made parts from a library are allowed for ordinary pieces, never for the first screen or the signature move, unless the person asks for that (`prebuilt.md`). Do not reuse the look of an earlier project or of the examples.
 
 ## 3. When the request is vague
 
@@ -135,4 +136,4 @@ Hand over the working link or file, one line on the idea behind it, and anything
 
 ## Credits
 
-Written for this skill, building on ideas from UI UX Pro Max by Next Level Builder (MIT) and Motion Design Skill by LottieFiles (MIT). The list of seven details follows a reel by @li.on.ai on Instagram; the eight unslop edits follow one by @pierredelcourr. The 3D forms were learned by watching sites, among them the gallery at motionsites.ai; none of its prompts or code are used. The code is our own. three.js is MIT. GSAP is free, including for commercial sites, under its own no-charge licence.
+Written for this skill, building on ideas from UI UX Pro Max by Next Level Builder (MIT) and Motion Design Skill by LottieFiles (MIT). The list of seven details follows a reel by @li.on.ai on Instagram; the eight unslop edits follow one by @pierredelcourr. The list of prebuilt libraries follows a reel by @bendoescareer. The 3D forms were learned by watching sites, among them the gallery at motionsites.ai; none of its prompts or code are used. The code is our own. three.js is MIT. GSAP is free, including for commercial sites, under its own no-charge licence.
