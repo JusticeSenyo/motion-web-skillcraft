@@ -88,6 +88,12 @@ Write these down in five lines before any code. Generic work comes from skipping
 | Bold, energetic | 150–300 ms | `cubic-bezier(.16,1,.3,1)` | 0–10% |
 | Playful | 250–450 ms | `cubic-bezier(.34,1.56,.64,1)` | 10–20% |
 
+**One world, first to last. This rule is firm, for sites and films alike.** Colours, letters, shapes, pictures, movement and sound all come from the brand's own world and trade, and hold from the first frame or screen to the last.
+
+- Before building, name five things from that world and give each a job: ground, main shape, movement, join between scenes, closing picture. A kente weaver: cloth colours, the strip, the shuttle's pass, seams closing, the finished cloth under the name.
+- Every scene, section, button, menu, form, footer and end card is made from those five. No part falls back to a standard look because it is "only the footer".
+- Something new may enter only if it belongs to the same world. An effect that does not is left out, however good it is.
+
 Words: say what the thing is and does, in the customer's language. Never invent testimonials, clients, awards or results. Mark made-up sample facts as samples.
 
 **If the `ui-ux-pro-max` skill is installed**, run its search for candidate palettes, font pairs and UX rules (`--design-system` for a new project, `--domain ux` for one problem, `--stack` for framework rules). It matches on keywords, so treat results as candidates: a luxury watch query can return gaming fonts. Your five lines above win.
@@ -135,7 +141,9 @@ Look at real pictures of the work, not only the code. Fix what you see, and say 
 - [ ] Size, length, frame rate and sound confirmed with `ffprobe`
 - [ ] Understandable with the sound off
 
-Both: does the signature move land? If someone saw it for three seconds, what would they remember? If the answer is "nice gradients", go back to section 4.
+Both, **the one-world test**: put the first, a middle and the last picture side by side with the name covered. Anyone should see that they belong together, and guess the trade. Rebuild any part that could sit in another brand's work.
+
+Then: does the signature move land? If someone saw it for three seconds, what would they remember? If the answer is "nice gradients", go back to section 4.
 
 Hand over the working link or file, one line on the idea behind it, and anything that is sample content or untested.
 
