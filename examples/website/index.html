@@ -86,7 +86,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const progress=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))};
 const seen=el=>{const r=el.getBoundingClientRect();return r.bottom>-innerHeight*.5&&r.top<innerHeight*1.5};
 const jobs=[];let raf=0,last=0;
-const tick=now=>{const dt=Math.min(.05,(now-last)/1000||.016);last=now;let busy=false;for(const j of jobs)if(j(dt))busy=true;raf=busy?requestAnimationFrame(tick):0};
+const tick=now=>{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;let busy=false;for(const j of jobs)if(j(dt))busy=true;raf=busy?requestAnimationFrame(tick):0};
 const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);calm.addEventListener('change',wake);
 const ease=(cur,to,dt,k=9)=>{if(calm.matches||Math.abs(to-cur)<.0004)return to;return cur+(to-cur)*(1-Math.exp(-k*dt))};

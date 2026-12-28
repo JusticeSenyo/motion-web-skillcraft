@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forty: one cocoa pod, one bar</title>
+<meta name="description" content="Dark chocolate made in Accra. About forty beans from one cocoa pod become the forty squares of one bar.">
+<style>
+@font-face{font-family:Dela;src:url(dela.woff2);font-display:swap}
+@font-face{font-family:Instrument;src:url(instrument.woff2);font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--leaf:#cfe39c;--forest:#12402c;--sun:#e8762b;--choc:#2f1710}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.5 Instrument,system-ui,sans-serif;color:var(--choc);background:var(--leaf);overflow-x:clip}
+h1,h2{font-family:Dela,sans-serif;font-weight:400;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:#fff;padding:10px}
+header{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;padding:22px max(4vw,20px);font-weight:600}
+header nav{display:flex;gap:clamp(16px,3vw,40px)}header a{text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline;text-underline-offset:5px}
+.stage{position:relative;background:var(--ground,#cfe39c);color:var(--ink,#2f1710)}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.name{position:absolute;inset:0;display:grid;place-items:center;font-size:min(27vw,62vh);color:var(--forest);opacity:var(--first,1)}
+.words{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.words>*{height:150vh;height:150svh;padding:0 max(4vw,20px);display:flex;flex-direction:column;justify-content:flex-start}
+.words>:last-child{height:100vh;height:100svh}
+.words>*>div{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px;padding-bottom:7vh}
+.words :is(a,button){pointer-events:auto}
+.words h2{font-size:clamp(34px,5vw,76px);max-width:8.5em}.words p{max-width:25em;font-size:clamp(17px,1.35vw,21px)}
+.hero>div{flex-direction:row!important;justify-content:space-between!important;align-items:flex-end!important;gap:30px!important}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--choc);color:var(--leaf);font-weight:600;text-decoration:none;border:0;font-size:18px;font-family:inherit;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--sun);color:var(--choc)}
+.tag{position:absolute;left:0;top:0;font-weight:600;white-space:nowrap;opacity:0}
+@media(max-width:1100px){.tag{display:none}}
+.tag::before{content:"";position:absolute;right:calc(100% + 10px);top:50%;width:70px;height:2px;background:currentColor}
+.bars{background:var(--choc);color:var(--leaf);padding:14vh max(4vw,20px)}
+.bars h2{font-size:clamp(34px,5vw,76px);margin-bottom:7vh}
+.bars li{list-style:none;display:grid;grid-template-columns:minmax(90px,1fr) 3fr 1.2fr auto;gap:3vw;align-items:center;padding:26px 0;border-top:2px solid #cfe39c40}
+.bars ul{padding:0}.bars b{font:400 clamp(40px,6vw,92px)/1 Dela;letter-spacing:-.03em}
+.sq{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:340px}.sq i{aspect-ratio:1;background:var(--c)}
+.bars small{display:block;font-size:16px;opacity:.85}.bars .btn{background:var(--leaf);color:var(--choc)}.bars .btn:hover{background:var(--sun)}
+.where{background:var(--sun);padding:14vh max(4vw,20px);display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end}
+.where h2{font-size:clamp(34px,5vw,76px)}.where dl{display:grid;gap:18px;font-size:20px}.where dt{font-weight:700}.where dd{margin:0}
+footer{padding:28px max(4vw,20px);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-size:16px}
+@media(max-width:760px){
+.name{place-items:start center;padding-top:11vh;font-size:28vw}
+header{font-size:15px;padding-top:12px}header nav{gap:14px}header a{white-space:nowrap}
+.hero>div{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:16px!important}
+.words>*>div{padding-bottom:5vh;gap:12px}.tag{display:none}
+.bars li{grid-template-columns:1fr auto;gap:14px}.bars li .sq{grid-column:1/-1;max-width:none}.where{grid-template-columns:1fr}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
+</head><body>
+<a class="skip" href="#bars">Skip to the bars</a>
+<header><a href="#top">Forty Chocolate</a><nav><a href="#pod">Pod to bar</a><a href="#bars">Three bars</a><a href="#where">Pick up</a></nav></header>
+<main>
+<section class="stage" id="top">
+ <div class="stick"><h1 class="name">Forty</h1><canvas role="img" aria-label="A cocoa pod opens, its beans roast, and they land as the forty squares of a chocolate bar"></canvas><span class="tag" data-tag="pulp" aria-hidden="true">Sweet white pulp</span><span class="tag" data-tag="sq" aria-hidden="true">One bean, one square</span></div>
+ <div class="words">
+  <div class="hero"><div><p>Dark chocolate from Accra.<br>One cocoa pod holds about forty beans.<br>One bar has forty squares.</p><a class="btn" href="#bars">Choose a bar</a></div></div>
+  <div id="pod"><div><h2>Open<br>one pod</h2><p>The beans sit in rows, wrapped in fruit that tastes of lychee. They are not brown yet, and not bitter.</p></div></div>
+  <div><div><h2>Six days in leaves, seven in the sun</h2><p>Fermenting builds the flavour. Drying stops it. Then we roast, and the beans turn the colour you know.</p></div></div>
+  <div><div><h2>Forty beans, forty squares</h2><p>45 grams, made of cocoa and sugar. When you break off a square, that is one bean.</p><a class="btn" href="#bars">Choose a bar</a></div></div>
+ </div>
+</section>
+<section class="bars" id="bars"><h2>How many squares are cocoa?</h2>
+<ul>
+<li><b>55%</b><div class="sq" data-n="22"></div><span>GH₵ 45<small>Soft and sweet</small></span><button class="btn" data-bar="55%">Add</button></li>
+<li><b>70%</b><div class="sq" data-n="28"></div><span>GH₵ 50<small>Red fruit, long finish</small></span><button class="btn" data-bar="70%">Add</button></li>
+<li><b>85%</b><div class="sq" data-n="34"></div><span>GH₵ 55<small>Dry, nutty, dark</small></span><button class="btn" data-bar="85%">Add</button></li>
+</ul><p id="bag" role="status" style="margin-top:26px;min-height:1.5em"></p></section>
+<section class="where" id="where"><h2>Pick it up before it melts</h2><dl><div><dt>Shop</dt><dd>12 Sample Street, Osu, Accra</dd></div><div><dt>Open</dt><dd>Tuesday to Sunday, 10 to 6</dd></div><div><dt>Delivery</dt><dd>Same day in Accra, in a cool bag</dd></div></dl></section>
+</main>
+<footer><span>Forty Chocolate</span><span>Sample page. The brand, prices and address are invented.</span></footer>
+<script type="module">
+for(const s of document.querySelectorAll('.sq'))s.innerHTML=Array.from({length:40},(_,i)=>`<i style="--c:${i<s.dataset.n?'#8a4322':'#f3ead2'}"></i>`).join(''),s.setAttribute('role','img'),s.setAttribute('aria-label',s.dataset.n+' of 40 squares are cocoa');
+const bag={};for(const b of document.querySelectorAll('[data-bar]'))b.onclick=()=>{bag[b.dataset.bar]=(bag[b.dataset.bar]||0)+1;document.getElementById('bag').textContent='In your bag: '+Object.entries(bag).map(([k,n])=>n+' × '+k).join(', ')};
+// loop
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const progress=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))};
+const seen=el=>{const r=el.getBoundingClientRect();return r.bottom>-innerHeight*.5&&r.top<innerHeight*1.5};
+const jobs=[];let raf=0,last=0;
+const tick=now=>{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;let busy=false;for(const j of jobs)if(j(dt))busy=true;raf=busy?requestAnimationFrame(tick):0};
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);calm.addEventListener('change',wake);
+const ease=(cur,to,dt,k=9)=>calm.matches||Math.abs(to-cur)<.0004?to:cur+(to-cur)*(1-Math.exp(-k*dt));
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>(x=clamp(x))*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
+
+/* ---- the stage: one canvas, one act per block of words ---- */
+const sec=document.querySelector('.stage'),cv=sec.querySelector('canvas'),acts=[...sec.querySelectorAll('.words>*')];
+// where we are, in acts: 0 is the first, 1.5 is halfway from the second to the third. Each act holds still, then changes over
+const actNow=()=>{let i=0;while(i<acts.length-1&&acts[i+1].getBoundingClientRect().top<=0)i++;if(i===acts.length-1)return i;const r=acts[i].getBoundingClientRect();return i+smooth((-r.top/r.height-.3)/.7)};
+// a list with one value (or one row of values) per act, read at any moment
+const at=(K,a)=>{const i=Math.min(K.length-2,Math.floor(a)),t=a-i;return Array.isArray(K[i])?K[i].map((v,j)=>mix(v,K[i+1][j],t)):mix(K[i],K[i+1],t)};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const grounds=['#cfe39c','#12402c','#e8762b','#cfe39c'].map(rgb),inks=['#2f1710','#e9f3cd','#2f1710','#2f1710'];
+const paint=a=>{sec.style.setProperty('--ground',`rgb(${at(grounds,a).map(Math.round)})`);sec.style.setProperty('--ink',inks[Math.round(a)]);sec.style.setProperty('--first',clamp(1-a*3));
+ acts.forEach(e=>{const y=e.getBoundingClientRect().top/innerHeight;e.firstElementChild.style.opacity=Math.min(clamp((.55-y)*3),clamp((y+.42)*5))})};   // words arrive, stay, and are gone before they cross the picture
+let act=actNow(),dirty=true,show=null;
+jobs.push(dt=>{if(!seen(sec)||document.hidden)return false;const to=calm.matches?Math.round(actNow()):actNow(),was=act;act=ease(act,to,dt,7);paint(act);if(act!==was||dirty){show?.(act);dirty=false}return act!==to});
+wake();
+
+try{
+const T=await import('three'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.toneMapping=T.NeutralToneMapping;r.shadowMap.enabled=true;
+const s=new T.Scene(),pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.6;pm.dispose();
+const c=new T.PerspectiveCamera(28,1,.1,60);c.position.z=10;const VH=2*10*Math.tan(14*Math.PI/180);
+const key=new T.DirectionalLight('#fff0d8',3.2);key.position.set(-4,6,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.03;Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3});s.add(key);
+const world=new T.Group();s.add(world);
+
+// the pod: two ridged half shells, hollow, about 3 units tall
+const L=3,R=.78,rad=y=>{const u=(y+L/2)/L;return R*Math.pow(Math.sin(Math.PI*Math.pow(u,.82)),.62)*(1-.12*u)};
+const shell=(k,ridge)=>{const n=60,pts=Array.from({length:n+1},(_,i)=>{const y=-L/2*k*Math.cos(Math.PI*i/n);return new T.Vector2(Math.max(.0001,rad(y/k)*k),y)}),g=new T.LatheGeometry(pts,90,-Math.PI/2,Math.PI),p=g.attributes.position;
+ if(ridge)for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=p.getY(i),t=Math.atan2(x,z),f=1+.055*Math.cos(t*10)+.012*Math.sin(y*19+Math.abs(t)*7);p.setXYZ(i,x*f,y,z*f)}g.computeVertexNormals();return g};
+const rim=(()=>{const sh=new T.Shape(),h=new T.Path(),n=60;for(let i=0;i<=n;i++){const y=-L/2*Math.cos(Math.PI*i/n);sh[i?'lineTo':'moveTo'](rad(y)*.93,y)}for(let i=n;i>=0;i--){const y=-L/2*Math.cos(Math.PI*i/n);sh.lineTo(-rad(y)*.93,y)}
+ const k=.84;for(let i=0;i<=n;i++){const y=-L/2*Math.cos(Math.PI*i/n)*k;h[i?'lineTo':'moveTo'](-rad(y/k)*k,y)}for(let i=n;i>=0;i--){const y=-L/2*Math.cos(Math.PI*i/n)*k;h.lineTo(rad(y/k)*k,y)}sh.holes.push(h);return new T.ShapeGeometry(sh)})();
+const skin=new T.MeshPhysicalMaterial({color:'#e2601a',roughness:.42,clearcoat:.35,clearcoatRoughness:.4}),flesh=new T.MeshStandardMaterial({color:'#f6dfae',roughness:.7,side:T.DoubleSide});
+const half=()=>{const g=new T.Group();for(const [geo,m] of [[shell(1,true),skin],[shell(.84,false),flesh],[rim,flesh]]){const e=new T.Mesh(geo,m);e.castShadow=e.receiveShadow=true;g.add(e)}return g};
+const back=half(),front=half(),stem=new T.Mesh(new T.CylinderGeometry(.06,.1,.32,14),new T.MeshStandardMaterial({color:'#5d3a1c',roughness:.9}));back.rotation.y=Math.PI;stem.position.y=L/2+.08;const pod=new T.Group();
+const lid=new T.Group();lid.add(front);pod.add(back,lid,stem);world.add(pod);
+
+// forty beans that turn into forty squares: one shared shape, morphed; forty places, blended
+const N=40,ball=new T.SphereGeometry(1,28,20),P=ball.attributes.position,round=P.array.slice(),box=round.slice();
+for(let i=0;i<P.count;i++){const v=[round[i*3],round[i*3+1],round[i*3+2]],q=Math.max(...v.map(Math.abs));for(let j=0;j<3;j++)box[i*3+j]=v[j]/q*(.86)+v[j]*.14}
+const beanM=new T.MeshPhysicalMaterial({roughness:.5,clearcoat:.5,clearcoatRoughness:.35}),beans=new T.InstancedMesh(ball,beanM,N);beans.castShadow=beans.receiveShadow=true;beans.frustumCulled=false;world.add(beans);
+const plate=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshPhysicalMaterial({color:'#3a1a10',roughness:.45,clearcoat:.4}));plate.receiveShadow=plate.castShadow=true;world.add(plate);
+const inPod=i=>{const row=i>>2,col=i%4,y=-1.05+row*.225,w=rad(y)*.84;return[(col-1.5)*w*.42,y,-.26+Math.abs(col-1.5)*-.02,(col-1.5)*.35]};
+const loose=i=>{const a=i*2.39996,d=.24*Math.sqrt(i+.6);return[Math.cos(a)*d*1.15,Math.sin(a)*d*1.0,Math.sin(i*5.1)*.5,a]};
+const S=.36,inBar=i=>[(i%5-2)*S,((i/5|0)-3.5)*S,0,0];
+const o=new T.Object3D(),pulp=new T.Color('#fff3e2'),roast=new T.Color('#5a2a17'),choc=new T.Color('#4a2114');
+const fill=a=>{const t1=clamp(a-1),t2=clamp(a-2);for(let i=0;i<N;i++){const A=inPod(i),B=loose(i),C=inBar(i),lag=(i*7%N)/N*.35,u=smooth((t1-lag)/.65),v=smooth((t2-(1-(i/5|0)/8)*.35)/.65);
+  const q=A.map((x,j)=>mix(mix(x,B[j],u),C[j],v));if(i===39)q[2]+=.45*smooth((a-2.9)/.1),q[0]+=.28*smooth((a-2.9)/.1),q[1]+=.2*smooth((a-2.9)/.1);
+  o.position.set(q[0],q[1],q[2]);o.rotation.set(u*(1-v)*Math.sin(i)*1.4,u*(1-v)*Math.cos(i*3)*1.2,q[3]*(1-v)*(u?1:1));
+  o.scale.set(mix(mix(.1,.12,u),S*.485,v),mix(mix(.125,.19,u),S*.485,v),mix(mix(.1,.085,u),.1,v));o.updateMatrix();beans.setMatrixAt(i,o.matrix)}
+ beans.instanceMatrix.needsUpdate=true;const m=smooth((t2-.25)/.6);for(let i=0;i<round.length;i++)P.array[i]=mix(round[i],box[i],m);P.needsUpdate=true;ball.computeVertexNormals();
+ beanM.color.copy(pulp).lerp(roast,smooth((t1-.15)/.7)).lerp(choc,t2);beanM.roughness=mix(.35,.5,t1);
+ plate.visible=t2>.8;plate.scale.set(S*5,S*8,.1*smooth((t2-.8)/.2)+.001);plate.position.z=-.06;beans.visible=a>.02};
+
+// per act: [side, up, size, spin, tilt]; side and up are fractions of the view
+const wide=[[0,.02,.92,.35,.42],[.22,.03,.74,0,.12],[.2,.02,.8,-.3,.1],[.2,-.02,.74,-.45,-.2]],tall=[[0,.1,.52,.35,.42],[.15,.17,.38,0,.12],[0,.17,.46,-.3,.1],[-.03,.15,.42,-.4,-.2]];let K=wide;
+const tags=[...sec.querySelectorAll('[data-tag]')].map(e=>({e,act:e.dataset.tag==='pulp'?1:3,p:e.dataset.tag==='pulp'?new T.Vector3(.4,.5,-.1):new T.Vector3(1.1,1.5,.45)})),v3=new T.Vector3();
+new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,w<760?1.5:2));r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix();K=w/h<.95?tall:wide;dirty=true;wake()}).observe(cv);
+show=a=>{const [x,y,size,spin,tilt]=at(K,a);world.scale.setScalar(size*VH/3.2*(K===wide?Math.min(1,c.aspect/1.7):1));world.position.set(x*VH*c.aspect,y*VH,0);world.rotation.set(tilt*.6,spin,-tilt);
+ const open=smooth(a),gone=smooth((a-1)/.55);lid.position.set(-1.75*open,0,.35*open);lid.rotation.y=Math.PI*.97*open;
+ pod.visible=gone<1;pod.position.y=-gone*4.5;pod.scale.setScalar(1);fill(a);world.updateMatrixWorld();
+ for(const g of tags){v3.copy(g.p).applyMatrix4(world.matrixWorld).project(c);g.e.style.opacity=clamp(1-Math.abs(a-g.act)*7);g.e.style.transform=`translate(${Math.min((v3.x+1)/2*cv.clientWidth+84,cv.clientWidth-g.e.offsetWidth-12)}px,${(1-v3.y)/2*cv.clientHeight-13}px)`}
+ r.render(s,c)};
+cv.addEventListener('webglcontextrestored',()=>{dirty=true;wake()});dirty=true;wake();
+}catch(e){console.warn('3D unavailable',e.message)}
+window.READY=true;
+</script></body></html>
