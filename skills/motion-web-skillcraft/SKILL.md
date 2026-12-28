@@ -94,6 +94,13 @@ Write these down in five lines before any code. Generic work comes from skipping
 - Every scene, section, button, menu, form, footer and end card is made from those five. No part falls back to a standard look because it is "only the footer".
 - Something new may enter only if it belongs to the same world. An effect that does not is left out, however good it is.
 
+**Unless the person names a style. Then follow that style exactly**, first to last, even where it goes against the brand's usual look or a rule in this file ("Apple-style minimal", "like this reel", "90s poster"). Skip the three directions; do not talk them out of it.
+
+- Study real examples of it first, live, and write down what makes it: ground, amount of empty space, type size and weight, light, speed and curve of movement, how scenes join, sound. Apple-style minimal motion, for example: a plain white or black ground, one object in beautiful light, one short line at a time, a slow and smooth camera, no bounce, no decoration, long holds.
+- The style decides how it looks and moves. The brand still gives the product, the facts, the words and the logo.
+- Take the style, never the other company's logo, pictures, words or licensed font.
+- A style named for one part ("minimal, but keep our colours") rules that part; the brand's world fills the rest.
+
 Words: say what the thing is and does, in the customer's language. Never invent testimonials, clients, awards or results. Mark made-up sample facts as samples.
 
 **If the `ui-ux-pro-max` skill is installed**, run its search for candidate palettes, font pairs and UX rules (`--design-system` for a new project, `--domain ux` for one problem, `--stack` for framework rules). It matches on keywords, so treat results as candidates: a luxury watch query can return gaming fonts. Your five lines above win.
@@ -141,7 +148,7 @@ Look at real pictures of the work, not only the code. Fix what you see, and say 
 - [ ] Size, length, frame rate and sound confirmed with `ffprobe`
 - [ ] Understandable with the sound off
 
-Both, **the one-world test**: put the first, a middle and the last picture side by side with the name covered. Anyone should see that they belong together, and guess the trade. Rebuild any part that could sit in another brand's work.
+Both, **the one-world test**: put the first, a middle and the last picture side by side with the name covered. Anyone should see that they belong together, and guess the trade. Rebuild any part that could sit in another brand's work. If the person named a style, compare with real examples of that style instead.
 
 Then: does the signature move land? If someone saw it for three seconds, what would they remember? If the answer is "nice gradients", go back to section 4.
 

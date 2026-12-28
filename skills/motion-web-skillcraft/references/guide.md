@@ -19,6 +19,8 @@ Do not wait in silence: begin the research on what you know while they answer.
 
 ## 2. This, this or this? (after the research)
 
+**Did they name a style, or send one to follow?** Then skip this step: say in one line how you read that style, and build it.
+
 Show **three directions that truly differ**: another picture, another colour world and another kind of movement, not one idea in three colours. Best is one page with the three first screens drawn quickly side by side, because people know what they like when they see it. Otherwise, for each:
 
 - a name in two or three words
