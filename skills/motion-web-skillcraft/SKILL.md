@@ -1,11 +1,13 @@
 ---
 name: motion-web-skillcraft
-description: Use when making or restyling a website or landing page (3D, scroll animation and scroll video included) or a motion graphics video. It guides the person, researches the field, chooses a style that fits, then builds it.
+description: Use when making or restyling a website or landing page (3D, scroll animation and scroll video included) or a motion graphics video. It asks the person first, offers three directions to pick from, and builds only after they choose.
 ---
 
 # Motion web skillcraft
 
 Two crafts share one eye here: **websites** that move with the visitor's scroll, and **motion graphics videos** that run on their own clock. The person gives a concept, even a vague one. You find out the rest, lead them to a choice, and build it. They never have to write a good prompt.
+
+**Ask before you build.** For anything new, your first reply is questions, not a page or a film. Open it with this line, so they can see the skill is on: "Motion web skillcraft: a few quick questions first. Say *you choose* and I'll decide." Section 2 has the three stops and the only ways past them.
 
 This file is the path. Read a reference file only when its step comes:
 
@@ -43,27 +45,44 @@ Tie-breakers, in order:
 1. The files at hand: a `package.json` with a web framework means website; an audio track, script with timings or footage to cut means video.
 2. A length in seconds or a frame shape (9:16, 1080×1920) means video. Page sections or breakpoints mean website.
 3. A link or clip shared "like this" shows the *style*, not the output. A TikTok of a website is still a request for a website.
-4. If it is still truly open ("make something cool for my brand"), ask one question: "Is this a page people visit, or a video people watch?" Otherwise do not ask.
+4. If it is still truly open ("make something cool for my brand"), ask one question: "Is this a page people visit, or a video people watch?" Otherwise do not ask about this one. The questions of stop 1 still come.
 
 Say the choice in one line as you start, so a wrong guess costs seconds: "I'm making this as a website, with the 3D model driven by scroll."
 
 ## 2. The path
 
-1. **Read** what they gave you: profile, logo, photos, links, earlier messages.
-2. **Ask** once, at most four easy questions, only what would change the result (`guide.md`, part 1).
+1. **Read** what they gave you: profile, logo, photos, links, past work, earlier messages.
+2. **STOP 1: ask.** One message, at most four easy questions (`guide.md`, part 1). Wait for the answer.
 3. **Research** the field on real, live sites (`research.md`). For a video, study films and posts in the same way.
-4. **Offer three directions** that truly differ, one recommended (`guide.md`, part 2).
+4. **STOP 2: offer three directions** that truly differ, one recommended (`guide.md`, part 2). Wait for the pick.
 5. **Write the decision card** (`research.md`, section 8) and the five lines in section 4 below.
-6. **Build** the first screen and one moving scene, on a phone first and then wide (`responsive.md`), show both side by side, ask what to keep and what bothers them (`guide.md`, part 3), then finish.
-7. **Take away** (section 5) and **check** (section 6).
+6. **Build** the first screen and one moving scene, on a phone first and then wide (`responsive.md`). For a video, the storyboard and stills.
+7. **STOP 3: show it** and ask what to keep and what bothers them (`guide.md`, part 3). Wait, then finish.
+8. **Take away** (section 5) and **check** (section 6).
 
-**How much of this?** Match it to the person. "Just build it", "surprise me" or no answer: skip the questions, research, take your own recommendation, and tell them the idea and your biggest assumption in one line. A small change to an existing page: none of it, make the change. Never make them wait on a question when the work can go on.
+**What a stop is.** Ask with the question tool (`AskUserQuestion`) if you have it. If not, write the questions and **end your turn there**. Until the answer comes, write no page, film, code or design file. A stop is never met by asking and going on in the same turn, by answering your own question, or by "I'll assume".
+
+These are not reasons to pass a stop:
+- the request is short, vague or simple ("make a website for my barber shop"). That is exactly when to ask
+- you could guess, sample facts would do, or it would save time
+- a general setting to work on your own, or edits being accepted automatically. The person chose a skill that guides them
+
+**Only the person opens a stop**, in one of these ways:
+
+| They | Then |
+|---|---|
+| answer, even partly | go on. Do not ask the rest again |
+| say "you choose", "surprise me", "just build it", "no questions" | pass all the stops, take your own recommendation, and say the idea and your biggest assumption in one line |
+| have already told you everything part 1 asks | skip stop 1 only, and say in two lines what you understood |
+| name an exact style, or picked a direction before | skip stop 2 only |
+| want a small change to something that exists | no stops, make the change |
+| cannot be reached at all (a script or scheduled run with nobody there) | go on with your recommendation, and list the choices you made for them |
 
 **One site, few tools.** This skill holds far more than any site should use: one main movement, at most two details, one way of joining sections. Choose because of the concept, never because it is here. Ready-made parts from a library are allowed for ordinary pieces, never for the first screen or the signature move, unless the person asks for that (`prebuilt.md`). Do not reuse the look of an earlier project or of the examples.
 
 ## 3. When the request is vague
 
-"Make me a website for my coffee shop" is a normal request, not a reason for a generic page.
+"Make me a website for my coffee shop" is a normal request, not a reason for a generic page. Stop 1 comes first; this is how you think with whatever they answer, or if they say "you choose".
 
 1. **Name the default, then ban it.** One line on what a typical AI page for this would be ("brown and cream, latte photo, *Elevate your coffee experience*, three icon cards"). None of it may appear.
 2. **Say who visits and the one thing they came for.** The page does that first.

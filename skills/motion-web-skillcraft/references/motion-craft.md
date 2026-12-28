@@ -1,6 +1,6 @@
 # Motion craft: script, picture, movement
 
-For video, after the direction is chosen and before the storyboard. `motion-video.md` holds the technical side: format, renderer, sound. What moves here also holds for a website's one big scene.
+For video, after the person has answered the questions and picked a direction (`guide.md`), and before the storyboard. `motion-video.md` holds the technical side: format, renderer, sound. What moves here also holds for a website's one big scene.
 
 ## 1. The script is the building material
 
