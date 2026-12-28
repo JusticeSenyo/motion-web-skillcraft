@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Type sheet</title>
+<!-- Compare typefaces in the real words. Open with:
+     type-sheet.html?fonts=Gelasio|Bitter|Rokkitt&name=Adom Kente&line=Woven in Bonwire since 1974&text=A real paragraph&chars=₵ɛɔ&ground=f3ead8&ink=2b1310&weight=700
+     Every row is the same size and colour, so only the letters differ. A red note lists letters the typeface does not have. -->
+<style>
+*{box-sizing:border-box}body{margin:0;padding:4vw;background:var(--ground,#fff);color:var(--ink,#111)}
+article{padding:26px 0 34px;border-top:1px solid currentColor;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:6px 5vw;align-items:end}
+small{grid-column:1/-1;font:15px/1.4 system-ui,sans-serif}small b{color:#c4001a;background:#fff;padding:1px 6px;margin-left:8px}
+h2,h3,p{margin:0;font-family:var(--f);overflow-wrap:anywhere}h2{font-size:clamp(44px,8.4vw,124px);line-height:1.02}h3{font-size:clamp(22px,2.4vw,36px);line-height:1.15;margin-top:14px}p{font-size:18px;line-height:1.5;max-width:34em;font-weight:400}
+@media(max-width:700px){article{grid-template-columns:1fr}}
+</style></head><body><script type="module">
+const q=new URLSearchParams(location.search),get=(k,d)=>q.get(k)||d,fonts=get('fonts','Bitter|Rokkitt|Gelasio').split('|').map(s=>s.trim()).filter(Boolean),w=get('weight','700'),name=get('name','The real name'),line=get('line','The real first line of the page'),text=get('text','A real paragraph from the page goes here, long enough to show the colour of the text and how it reads. Rn Il1 O0 aeo, 0123456789.'),chars=get('chars','');
+for(const k of ['ground','ink'])if(q.get(k))document.body.style.setProperty('--'+k,'#'+q.get(k));
+const load=f=>Promise.all([w,'400'].map(x=>new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.onload=l.onerror=r;l.href=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(f)}:wght@${x}&display=block`;document.head.append(l)})));   // a weight that does not exist simply fails to load
+const c=document.createElement('canvas').getContext('2d'),wide=(ch,f)=>{c.font=`200px ${f}`;return c.measureText(ch).width};
+for(const f of fonts){const a=document.createElement('article');a.style.setProperty('--f',`"${f}"`);const note=document.createElement('small'),left=document.createElement('div'),h=document.createElement('h2'),s=document.createElement('h3'),p=document.createElement('p');
+  h.textContent=name;s.textContent=line;p.textContent=text+(chars?' '+[...chars].join(' '):'');h.style.fontWeight=s.style.fontWeight=w;note.textContent=f;left.append(h,s);a.append(note,left,p);document.body.append(a)}
+await Promise.all(fonts.map(load));
+for(const [i,f] of fonts.entries()){const all=[...new Set([...(name+line+text+chars)].filter(x=>x.trim()))],note=document.querySelectorAll('small')[i],say=t=>{const b=document.createElement('b');b.textContent=t;note.append(b)};
+  const got=await Promise.all([w,'400'].map(x=>document.fonts.load(`${x} 40px "${f}"`,all.join('')).catch(()=>[])));
+  if(!got.flat().length){say('did not load, check the name');continue}if(!got[0].length)say('has no weight '+w);
+  // a letter the font lacks takes its width from the fallback, so it changes when the fallback does
+  const gone=all.filter(ch=>wide(ch,`"${f}",monospace`)!==wide(ch,`"${f}",serif`)||wide(ch,`"${f}",monospace`)!==wide(ch,`"${f}",sans-serif`));if(gone.length)say('missing: '+gone.join(' '))}
+window.READY=true;
+</script></body></html>

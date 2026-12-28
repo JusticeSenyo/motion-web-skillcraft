@@ -13,13 +13,15 @@ This file is the path. Read a reference file only when its step comes:
 |---|---|
 | `references/guide.md` | starting with a person: what to ask, how to offer choices, how to read likes and dislikes |
 | `references/research.md` | a new site or film needs its style: what to study, how to choose |
+| `references/type.md` | choosing typefaces, for every site and film, before any heading is set |
 | `references/website.md` | building any website: page structure, the scroll loop, rules |
 | `references/live-3d.md` | the main movement is 3D: product stage, several acts, models, light |
 | `references/scroll-film.md` | the main movement is footage tied to scroll |
+| `references/showpieces.md` | one big effect people will remember (dots, wipe, falling page, tunnel, letter door and more) might suit the idea |
 | `references/details.md` | adding one or two finishing details |
 | `references/prebuilt.md` | a ready-made part would save time (chart, menu, gallery, page section), or the person asks for one |
 | `references/motion-video.md` | building a video |
-| `scripts/site-probe.js`, `slop-check.js`, `render.mjs` | reading a live site's design, checking a finished page, rendering a video |
+| `scripts/site-probe.js`, `find-fonts.mjs`, `type-sheet.html`, `slop-check.js`, `render.mjs` | reading a live site's design, finding and comparing typefaces, checking a finished page, rendering a video |
 
 ## 1. Website or video?
 
@@ -75,7 +77,7 @@ Write these down in five lines before any code. Generic work comes from skipping
 - **Subject.** What is it really, and what does it look, sound or feel like in the world? Take the visual idea from there: a round speaker suggests rings and slats, a bakery suggests scoring, steam and stacked trays.
 - **One signature move.** A single thing people will describe to a friend ("the speaker comes apart as you scroll"). Everything else stays quiet to let it land.
 - **Colour.** One dominant colour used in large flat fields, one support, one accent, all from the subject. Text at 4.5:1 or better, 3:1 for large type.
-- **Type.** One display face with a real character plus one plain text face. Variable fonts with a width or weight axis give motion for free.
+- **Type.** Chosen from the subject and seen in its real words, never the first font that comes to mind (`type.md`). One or two families, with the reason in one line. **Every heading is one typeface, one style, one colour**: never half upright and half italic, never a line or phrase in a second colour.
 - **Motion character.** Pick one row and use it everywhere.
 
 | Character | Standard move | Curve | Overshoot |
@@ -100,13 +102,13 @@ Slop is what is left when nobody decided anything: every part is there because p
 | Three feature cards under the hero | Remove them. Say the one fact that matters where it is needed |
 | A pastel or blue gradient behind everything | A ground that belongs to the subject. If there is a photo, continue its own background to the edges, so the box around it disappears |
 | The product small, in a rounded box with badges floating on it | Remove box and badges. Make the subject the biggest thing on the screen |
-| A slogan ("Unleash your full potential") | The name of the thing, set large. Get contrast from weight and size inside the line, not from recolouring a phrase |
+| A slogan ("Unleash your full potential") | The name of the thing, set large. One style and one colour for the whole heading: no italic word, no second colour, no faded half |
 | Home, About, Products, Contact | Words only this site would use (Specifications, Fit guide, Bag), quietly set, with one thin rule below |
 | Price and facts in a list | Put them on the picture, beside the part they describe |
 | "Shop now" next to "Learn more" | One button that names exactly what happens ("Add to bag") |
 | Empty space at the bottom, or more cards | Something useful: a slider through the range, a place in the set, opening hours |
 
-Also out unless asked for: gradient text, purple-to-blue, near-black with one neon accent as a reflex, cream with a serif and terracotta, glass panels, emoji as icons, a small label above every heading, everything centred, blobs, the same fade-up on every section, invented ratings and "trusted by" logos.
+Also out unless asked for: a heading that mixes italics or colours, a font picked by habit (Inter, Poppins, Playfair Display, Space Grotesk, Instrument Serif and the like), gradient text, purple-to-blue, near-black with one neon accent as a reflex, cream with a serif and terracotta, glass panels, emoji as icons, a small label above every heading, everything centred, blobs, the same fade-up on every section, invented ratings and "trusted by" logos.
 
 **Swap test**: put a competitor's name on the page. If it still fits, the page says nothing yet; go back to the subject. **Squint test**: blur the first screen. One thing should clearly win.
 
@@ -117,6 +119,7 @@ Also out unless asked for: gradient text, purple-to-blue, near-black with one ne
 Look at real pictures of the work, not only the code. Fix what you see, and say what you could not test.
 
 **Website**: screenshots at 1440, 768 and 390 px wide, at eight or more scroll positions, plus one run with reduced motion.
+- [ ] Every heading is one typeface, one style, one colour, and the typeface has a reason that names the subject
 - [ ] No text over busy picture, under the header, or cut off
 - [ ] The picture and the words tell the same thing at the same moment
 - [ ] No sideways scroll, console errors or missing files
@@ -136,4 +139,4 @@ Hand over the working link or file, one line on the idea behind it, and anything
 
 ## Credits
 
-Written for this skill, building on ideas from UI UX Pro Max by Next Level Builder (MIT) and Motion Design Skill by LottieFiles (MIT). The list of seven details follows a reel by @li.on.ai on Instagram; the eight unslop edits follow one by @pierredelcourr. The list of prebuilt libraries follows a reel by @bendoescareer. The 3D forms were learned by watching sites, among them the gallery at motionsites.ai; none of its prompts or code are used. The code is our own. three.js is MIT. GSAP is free, including for commercial sites, under its own no-charge licence.
+Written for this skill, building on ideas from UI UX Pro Max by Next Level Builder (MIT) and Motion Design Skill by LottieFiles (MIT). The list of seven details follows a reel by @li.on.ai on Instagram; the eight unslop edits follow one by @pierredelcourr. The list of prebuilt libraries follows a reel by @bendoescareer, and the ten showpieces one by @ryannaghib. The 3D forms were learned by watching sites, among them the gallery at motionsites.ai; none of its prompts or code are used. The code is our own. three.js and matter.js are MIT. GSAP is free, including for commercial sites, under its own no-charge licence.

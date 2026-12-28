@@ -13,6 +13,8 @@
 - Vertical video: keep words out of the top 14%, bottom 22% and right 14%, where the apps put their buttons.
 - Text at least 1/22 of the frame's short side; bigger for phones.
 
+Type follows `type.md`: one or two families, and every title in one typeface, one style, one colour.
+
 **Build it as a page where every pixel is a function of time.** Then any frame can be drawn exactly, in any order, and the video never stutters. The page must define `window.seek(seconds)` and set `window.READY = true` once fonts and images are loaded. No CSS transitions, `Math.random()`, `Date.now()` or free-running loops. Fonts come from local files.
 
 ```html

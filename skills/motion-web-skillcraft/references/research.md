@@ -62,6 +62,7 @@ Pick **one row** for the main movement, and at most two small details beside it 
 | compare many products | a quiet shop, large product photos | almost none: hover, quick filter | details.md |
 | get something done (clinic, bank, law, booking) | calm, light, strong type | none, or a small reply to a tap | website.md |
 | read or trust a person (writer, studio, charity) | editorial, type leads | page transitions, soft parallax | details.md |
+| remember one idea at once (launch, campaign, portfolio) | one big effect, the rest plain | one showpiece | showpieces.md |
 | feel energy (event, sport, street wear) | loud colour, huge type | fast handovers, pictures gathering | details.md |
 
 **Dampers.** Older visitors, a worried visitor, slow data or a task done daily: go one step calmer. Long scenes that take over the scroll disorient people: keep them short, never sideways, with ordinary scrolling between them, the button already on the first screen and a visible way past.
@@ -74,7 +75,7 @@ Before settling, list what the last projects and this skill's examples used (yel
 
 ## 8. Write the decision card
 
-Ten lines, kept with the project and shown to the person in short form:
+A few lines, kept with the project and shown to the person in short form:
 
 ```
 Concept:     who, what they do here, price level
@@ -82,7 +83,8 @@ Studied:     links, one line each
 Keep:        what customers expect
 Differ:      the one or two places where all rivals look alike
 Idea:        what you see, from which true fact
-Look:        ground, support, accent, two typefaces
+Look:        ground, support, accent
+Type:        one or two typefaces, why these, one rejected
 Movement:    one main movement, up to two details, one curve
 Rejected:    two things that would have been easy, and why not
 Needs:       photos, facts or files still missing

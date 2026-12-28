@@ -7,6 +7,8 @@ A Claude skill for two jobs: websites (live 3D and scroll video included) and mo
 - `examples/website`: sample product page with a 3D model that comes apart and a scroll film. Serve the folder with any local web server, for example `npx serve examples/website`.
 - `examples/details`: seven finishing details (section and page transitions, parallax, scroll, pointer, media and small reactions), working on one page
 - `examples/vague-prompt`: what the skill makes from "a website for a coffee shop", next to a typical generic version (`before.html`)
+- `examples/showpieces`: ten big effects to try (dots, wipe, falling page, exploded view, jelly cards, page road, flavour spin, photo tunnel, spiral gallery, letter door)
+- `examples/type`: four invented businesses, each with typefaces chosen from its own world, and the headline this skill never makes
 - `examples/video`: sample 10 second film, its source page, its soundtrack script and the renderer
 
 Render the video again:
@@ -18,5 +20,5 @@ Render the video again:
 
 ## Credits
 
-Builds on ideas from [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) and [Motion Design Skill](https://github.com/LottieFiles/motion-design-skill) (MIT). The Anybody, Dela Gothic One and Instrument Sans typefaces are under the SIL Open Font License.
+Builds on ideas from [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) and [Motion Design Skill](https://github.com/LottieFiles/motion-design-skill) (MIT). All typefaces in the examples (Anybody, Dela Gothic One, Instrument Sans and Serif, Gelasio, DynaPuff, Andika, Saira, Saira Stencil, Squada One, Source Sans 3) are under the SIL Open Font License.
 "Tamber" and "Forty" are imaginary brands.

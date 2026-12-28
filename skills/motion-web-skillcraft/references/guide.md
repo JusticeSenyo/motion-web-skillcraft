@@ -24,7 +24,7 @@ Show **three directions that truly differ**: another picture, another colour wor
 - a name in two or three words
 - what you see first, in one sentence
 - what happens as you scroll, in one sentence
-- colours and type in plain words
+- colours in plain words, and **their own name set in the typeface** (`type.md`)
 - what it needs from them (nothing, five photos, a clip)
 
 Mark the one you recommend and say why in one line, tied to their customer. Then ask: **"Which one, and what do you like or dislike in the others?"** Mixing is allowed: "the second, with the first one's colours".

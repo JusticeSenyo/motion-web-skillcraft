@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ten showpieces to try</title><meta name="claude:search" content="Ten large website effects to try on one page: dots that scatter, a drawing wiped into a finished house, a page that falls, cards that bend, a road of pages, a turning bottle, a photo tunnel, a spiral gallery and a letter that opens into a picture. All brands are invented."><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
+
+<style>
+@font-face{font-family:Anybody;src:url(anybody.woff2);font-weight:100 900;font-stretch:50% 150%}@font-face{font-family:Instrument;src:url(instrument.woff2);font-weight:400 700}
+*{box-sizing:border-box}:root{--display:Anybody}body{margin:0;font:18px/1.5 Instrument,sans-serif;color:#1b1a17;background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:Anybody,sans-serif;font-weight:850;line-height:.98;letter-spacing:-.02em;margin:0;text-wrap:balance}p{margin:0}:focus-visible{outline:3px solid #ff5a1f;outline-offset:3px}
+button,.go{font:600 17px Instrument;min-height:48px;padding:0 22px;border:0;background:#1b1a17;color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.wipe{position:relative;overflow:hidden}.wipe img,.wipe canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;touch-action:pan-y}.wipe button{position:absolute;z-index:1}
+.falls{position:relative;overflow:hidden}.falls [data-falls],.falls .letter{display:inline-block;touch-action:none;user-select:none}.falls.tidy .piece{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.jelly{overflow:visible}.jelly img{display:block;width:100%;height:100%;object-fit:cover}
+.road{height:calc(var(--stages,4)*110vh)}.road>div{position:sticky;top:0;height:100svh;overflow:hidden;perspective:75vh;perspective-origin:50% 36%}
+.tilt{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d}.lane{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column-reverse}.lane>*{height:100svh}
+@media(prefers-reduced-motion:reduce){.road,.road>div{height:auto;position:static}.tilt,.lane{position:static}.lane{flex-direction:column}}
+.tunnel{height:360vh}.tunnel>div{position:sticky;top:0;height:100svh;overflow:hidden;perspective:62vmin;background:#000}
+.tube{position:absolute;left:50%;top:50%;transform-style:preserve-3d}.tube div{position:absolute;transform-style:preserve-3d}.tube img{position:absolute;width:38vmax;height:42vmax;margin:-21vmax 0 0 -19vmax;object-fit:cover;opacity:var(--o,1)}   /* fade the pictures, not the ring: opacity on the ring flattens its 3D */
+.spiral{position:relative;height:100svh;overflow:hidden;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none}.spiral:active{cursor:grabbing}
+.spiral>.turn{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:rotateX(-6deg) rotateZ(-5deg)}.turn>*{position:absolute;left:0;top:0;translate:-50% -50%}.turn img{width:clamp(110px,13vw,200px);aspect-ratio:4/3;object-fit:cover}
+.door{height:300vh;--paper:#efeee6}.door>div{position:sticky;top:0;height:100svh;overflow:hidden}.door :is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.door svg text{font:900 100px var(--display,sans-serif)}.door .inside{position:absolute}
+
+.stage{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stick canvas{display:block;width:100%;height:100%}
+.words{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.words>*{min-height:140vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:90px max(5vw,20px) 8vh}
+.words :is(a,button){pointer-events:auto}
+@media(max-width:760px){.words>*{justify-content:flex-end;padding-bottom:12vh}}
+.stage{background:var(--ground);color:var(--ink)}
+.name{position:absolute;inset:0;display:grid;place-items:center;font-size:min(27vw,62vh);opacity:var(--first,1)}.stick canvas{position:absolute;inset:0}
+.words>*{height:150svh;min-height:0;padding-block:0;justify-content:flex-start}.words>:last-child{height:100svh}
+.words>*>div{height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px;padding-bottom:7vh}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}.tag::before{content:"";position:absolute;right:calc(100% + 10px);top:50%;width:70px;height:2px;background:currentColor}
+@media(max-width:1100px){.tag{display:none}}
+
+.top{padding:9vh 5vw 7vh;display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:end}.top h1{font-size:clamp(46px,8vw,120px)}.top ol{columns:2;margin:18px 0 0;padding-left:1.3em}.top a{color:inherit;display:inline-block;padding:6px 0}
+.note{padding:26px 5vw;max-width:62em}
+.museum{background:#14110f;color:#f2e6d4;position:relative;height:100svh;overflow:hidden}.museum canvas{position:absolute;inset:4vh 0 0 24%;width:76%;height:92vh}.museum div{position:absolute;left:5vw;bottom:7vh;pointer-events:none}.museum h2{font-size:clamp(44px,7vw,104px)}
+.wipe{height:100svh}.wipe h2{position:absolute;left:5vw;bottom:14vh;color:#fff;font-size:clamp(40px,6vw,92px);pointer-events:none;background:#1d3f94;padding:10px 14px}.wipe button{left:5vw;bottom:5vh;background:#fff;color:#1d3f94}
+.falls{background:#fff1e3;height:100svh;padding:9vh 5vw}.falls h2{font-size:clamp(56px,11vw,170px);color:#ff5a1f}.falls .row{display:flex;gap:18px;flex-wrap:wrap;margin-top:4vh;align-items:center}.falls .f{width:clamp(70px,11vw,150px);aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:700;border:8px solid #fff}.falls p{font-size:22px;margin-top:2vh}.falls [data-drop]{position:relative;z-index:2}
+.travel{padding:9vh 5vw;background:#dff1ee}.travel h2{font-size:clamp(44px,7vw,104px);margin-bottom:6vh}.travel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5vh 3vw}.travel .jelly{aspect-ratio:4/3}.travel li p{display:flex;justify-content:space-between;font-weight:600;padding-top:14px}
+.road>div{background:linear-gradient(#ffb37a,#ffd9ad 34%,#c9643a 36.5%,#9c4425)}.road article{padding:9vh 7vw;display:flex;flex-direction:column;justify-content:flex-end;gap:3vh;background:var(--g);color:var(--i)}.road h2,.road h3{font-size:clamp(60px,15vw,240px);text-transform:uppercase}.road p{font-size:clamp(20px,2.6vw,40px);font-weight:600}.road img{width:100%;height:34vh;object-fit:cover;order:-1}
+.stage{color:#fff}.stage .wash{position:absolute;inset:0;clip-path:circle(0)}.stage .name{font-size:min(30vw,70vh);color:#ffffff66;line-height:1}.stage .words>*>div{align-items:flex-start}.stage .words h3{font-size:clamp(28px,3.4vw,52px);max-width:6em}
+.tunnel h2{position:absolute;left:5vw;bottom:7vh;color:#fff;font-size:clamp(40px,6.5vw,100px);background:#000;padding:8px 14px}
+.spiral{background:#efe7f7}.turn h2{font-size:clamp(64px,13vw,200px);color:#3b1d63;white-space:nowrap}
+.door .inside{left:5vw;bottom:8vh;color:#fff}.door .inside h2{font-size:clamp(44px,8vw,120px);margin-bottom:20px}.door .inside .go{background:#fff;color:#1b1a17}
+@media(prefers-reduced-motion:reduce){.door .inside h2{color:#1b1a17}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.museum canvas{inset:0 0 auto 0;width:100%;height:74vh}.stage .words>*{justify-content:flex-start;padding-bottom:0}.tunnel h2{max-width:88vw}}
+</style></head><body>
+<header class="top"><h1>Ten showpieces to try</h1><div><p>A site should use one of these at most, and only when it says something about the business. All brands here are invented and the pictures are drawn.</p><ol><li><a href="#s1">Dots</a></li><li><a href="#s2">Wipe</a></li><li><a href="#s3">Falling page</a></li><li><a href="#s4">Exploded view</a></li><li><a href="#s5">Jelly cards</a></li><li><a href="#s6">Page road</a></li><li><a href="#s7">Flavour spin</a></li><li><a href="#s8">Photo tunnel</a></li><li><a href="#s9">Spiral gallery</a></li><li><a href="#s10">Letter door</a></li></ol></div></header>
+<main>
+<div id="s1"><p class="note"><b>1. Dots</b> Move across the vase. For a museum, a lab, a perfume.</p><section class="museum"><canvas class="dots" data-src="img/vase.png" role="img" aria-label="A clay vase made of thousands of points"></canvas><div><h2>Clay<br>remembers</h2><p>Museum of Hand and Earth</p></div></section></div>
+<div id="s2"><p class="note"><b>2. Wipe</b> Rub the drawing away. For an architect, a dentist, a restorer.</p><section class="wipe"><img src="img/house1.jpg" alt="The finished house"><canvas data-top="img/house0.jpg"></canvas><h2>Drawn first</h2><button>Show the finished house</button></section></div>
+<div id="s3"><p class="note"><b>3. Falling page</b> Press the button, then throw the pieces. For fruit, toys, a children’s party.</p><section class="falls"><h2 data-falls="letters">Drop the juice</h2><p data-falls>Pressed at six, gone by noon.</p><div class="row"><span class="f" data-falls style="--c:#ffa62b">Orange</span><span class="f" data-falls style="--c:#b7d84b">Lime</span><span class="f" data-falls style="--c:#ff8f8f">Guava</span><span class="f" data-falls style="--c:#ffe066">Pine</span><button data-drop>Drop it</button></div></section></div>
+<div id="s4"><p class="note"><b>4. Exploded view</b> A product that comes apart as you scroll. This one has its own page: <a href="https://claude.ai/artifact/7tvVzZvexCSd9bNK2qHmSG">Tamber, the speaker</a>.</p></div>
+<div id="s5"><p class="note"><b>5. Jelly cards</b> Scroll fast, then stop. For travel, sweets, swimwear.</p><section class="travel"><h2>Go somewhere soft</h2><ul><li><div class="jelly"><img src="img/0.jpg" alt=""></div><p><span>Red Ridge</span><span>3 nights</span></p></li><li><div class="jelly"><img src="img/1.jpg" alt=""></div><p><span>Salt Bay</span><span>3 nights</span></p></li><li><div class="jelly"><img src="img/2.jpg" alt=""></div><p><span>Long Dune</span><span>3 nights</span></p></li><li><div class="jelly"><img src="img/3.jpg" alt=""></div><p><span>Violet Pass</span><span>3 nights</span></p></li><li><div class="jelly"><img src="img/4.jpg" alt=""></div><p><span>Green Hollow</span><span>3 nights</span></p></li><li><div class="jelly"><img src="img/5.jpg" alt=""></div><p><span>Rose Harbour</span><span>3 nights</span></p></li><li><div class="jelly"><img src="img/6.jpg" alt=""></div><p><span>Blue Morning</span><span>3 nights</span></p></li><li><div class="jelly"><img src="img/7.jpg" alt=""></div><p><span>Copper Peaks</span><span>3 nights</span></p></li></ul></section></div>
+<div id="s6"><p class="note"><b>6. Page road</b> Scroll to drive. For a rally, a tour, a course with stages.</p><section class="road"><div><div class="tilt"><div class="lane"><article style="--g:#f3ead8;--i:#2b1310"><img src="img/1.jpg" alt=""><h2>Day one</h2><p>Out of the harbour, 212 km</p></article><article style="--g:#e4552d;--i:#fff3df"><img src="img/0.jpg" alt=""><h2>Day two</h2><p>Hard gravel, two rivers</p></article><article style="--g:#2b1310;--i:#f6c56b"><img src="img/2.jpg" alt=""><h2>Day three</h2><p>The long dune. Nobody drives it fast</p></article><article style="--g:#f6c56b;--i:#2b1310"><img src="img/7.jpg" alt=""><h2>Day four</h2><p>Copper peaks, then a cold drink</p></article></div></div></div></section></div>
+<div id="s7"><p class="note"><b>7. Flavour spin</b> Scroll to turn the bottle. For sauces, juice, paint, cosmetics.</p><section class="stage"><div class="stick"><div class="wash"></div><h2 class="name">Mild</h2><canvas role="img" aria-label="A sauce bottle that turns and shows a new label"></canvas></div><div class="words"><div style="color:#3d1f00"><div><h3>For the first try</h3><p>Ripe yellow pepper and mango</p></div></div><div><div><h3>For most Fridays</h3><p>Red pepper, ginger, lime</p></div></div><div><div><h3>For your brave cousin</h3><p>Smoked black pepper. Two drops</p></div></div></div></section></div>
+<div id="s8"><p class="note"><b>8. Photo tunnel</b> Scroll to fly. For a photographer, a school, a festival.</p><section class="tunnel" data-pics="img/0.jpg img/1.jpg img/2.jpg img/3.jpg img/4.jpg img/5.jpg img/6.jpg img/7.jpg"><div><div class="tube"></div><h2>Every summer we kept</h2></div></section></div>
+<div id="s9"><p class="note"><b>9. Spiral gallery</b> Drag sideways, or use the arrow keys. For a studio, travel notes, fashion.</p><div class="spiral" tabindex="0" role="group" aria-label="Photos. Drag, or use the arrow keys, to turn"><h2>Field notes</h2><img src="img/0.jpg" alt=""><img src="img/1.jpg" alt=""><img src="img/2.jpg" alt=""><img src="img/3.jpg" alt=""><img src="img/4.jpg" alt=""><img src="img/5.jpg" alt=""><img src="img/6.jpg" alt=""><img src="img/7.jpg" alt=""><img src="img/0.jpg" alt=""><img src="img/1.jpg" alt=""><img src="img/2.jpg" alt=""><img src="img/3.jpg" alt=""><img src="img/4.jpg" alt=""><img src="img/5.jpg" alt=""><img src="img/6.jpg" alt=""><img src="img/7.jpg" alt=""><img src="img/0.jpg" alt=""><img src="img/1.jpg" alt=""><img src="img/2.jpg" alt=""><img src="img/3.jpg" alt=""></div></div>
+<div id="s10"><p class="note"><b>10. Letter door</b> Scroll into the I. For the outdoors, a hotel, a film.</p><section class="door" data-word="OUTSIDE" data-into="4"><div><img src="img/4.jpg" alt="Green hills under a pale sun"><svg aria-hidden="true"></svg><div class="inside"><h2>Come out</h2><a class="go" href="#s1">See the walks</a></div></div></section></div>
+</main>
+<script type="module">
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+// 0 when the section top reaches the viewport top, 1 when its bottom reaches the viewport bottom
+const progress=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))};
+const seen=el=>{const r=el.getBoundingClientRect();return r.bottom>-innerHeight*.5&&r.top<innerHeight*1.5};
+const jobs=[];let raf=0,last=0;                       // each job(dt) returns true while it still needs frames
+const tick=now=>{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;let busy=false;for(const j of jobs)if(j(dt))busy=true;raf=busy?requestAnimationFrame(tick):0};
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);calm.addEventListener('change',wake);
+// frame-rate independent smoothing; snaps under reduced motion
+const ease=(cur,to,dt,k=9)=>calm.matches||Math.abs(to-cur)<.0004?to:cur+(to-cur)*(1-Math.exp(-k*dt));
+
+const $$=(q,r=document)=>[...r.querySelectorAll(q)],clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+
+for(const cv of $$('.dots')){const cx=cv.getContext('2d'),im=new Image();let n=0,A,col,W,H,img,buf,mx=0,my=0,pvx=0,pvy=0,moved=0,dirty=true;
+  const make=()=>{const d=Math.min(devicePixelRatio,1.5);W=cv.width=Math.round(cv.clientWidth*d);H=cv.height=Math.round(cv.clientHeight*d);if(!W||!im.width)return;
+    const k=Math.min(W/im.width,H/im.height),w=im.width*k,h=im.height*k;cx.clearRect(0,0,W,H);cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);const p=cx.getImageData(0,0,W,H).data,spots=[];
+    for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=(y*W+x)*4,light=(p[i]+p[i+1]+p[i+2])/765;if(p[i+3]>120&&Math.random()<.06+light*.6)spots.push(x,y,(255<<24)|(p[i+2]<<16)|(p[i+1]<<8)|p[i])}
+    n=spots.length/3;A=new Float32Array(n*6);col=new Int32Array(n);for(let i=0;i<n;i++){A[i*6]=A[i*6+2]=spots[i*3];A[i*6+1]=A[i*6+3]=spots[i*3+1];col[i]=spots[i*3+2]}   // home x, y, now x, y, speed x, y
+    img=cx.createImageData(W,H);buf=new Int32Array(img.data.buffer);dirty=true;wake()};
+  im.onload=()=>new ResizeObserver(make).observe(cv);im.src=cv.dataset.src;
+  cv.addEventListener('pointermove',e=>{if(calm.matches)return;const r=cv.getBoundingClientRect(),k=W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;pvx=clamp(x-mx,-60,60);pvy=clamp(y-my,-60,60);mx=x;my=y;moved=1;wake()});
+  jobs.push(()=>{if(!n||!seen(cv)||!(moved||dirty))return false;let busy=false;const R=W*.09,R2=R*R;buf.fill(0);
+    for(let i=0,j=0;i<n;i++,j+=6){let x=A[j+2],y=A[j+3],vx=A[j+4],vy=A[j+5];const dx=x-mx,dy=y-my,q=dx*dx+dy*dy;
+      if(moved&&q<R2){const f=(1-q/R2)*(.35+(i%7)*.12);vx+=pvx*f*.5+dx*.02;vy+=pvy*f*.5+dy*.02}
+      vx=(vx+(A[j]-x)*.012)*.93;vy=(vy+(A[j+1]-y)*.012)*.93;x+=vx;y+=vy;if(Math.abs(vx)+Math.abs(vy)>.04)busy=true;A[j+2]=x;A[j+3]=y;A[j+4]=vx;A[j+5]=vy;
+      const a=x|0,b=y|0;if(a>=0&&b>=0&&a<W-1&&b<H-1){const o=b*W+a;buf[o]=buf[o+1]=buf[o+W]=buf[o+W+1]=col[i]}}
+    cx.putImageData(img,0,0);pvx*=.8;pvy*=.8;dirty=false;if(!busy)moved=0;return busy});
+}
+for(const box of $$('.wipe')){const cv=box.querySelector('canvas'),cx=cv.getContext('2d'),b=box.querySelector('button'),im=new Image();let trail=[],full=0,to=0,dirty=true;
+  const spot=(x,y,r,a)=>{const g=cx.createRadialGradient(x,y,r*.72,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()};
+  im.onload=()=>new ResizeObserver(()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;dirty=true;wake()}).observe(cv);im.src=cv.dataset.top;
+  const at=e=>{const r=cv.getBoundingClientRect(),p={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,life:1},l=trail.at(-1),n=l&&l.life>.8?Math.ceil(Math.hypot(p.x-l.x,p.y-l.y)/.02):1;
+    for(let i=1;i<=n;i++)trail.push(l&&n>1?{x:l.x+(p.x-l.x)*i/n,y:l.y+(p.y-l.y)*i/n,life:1}:p);wake()};
+  cv.addEventListener('pointermove',at);cv.addEventListener('pointerdown',at);
+  const words=[b.textContent,b.dataset.back||'Show the plan again'];b.onclick=()=>{to=to?0:1;b.textContent=words[to];wake()};
+  jobs.push(dt=>{const busy=trail.length>0||full!==to;if(!im.width||!seen(box)||!(busy||dirty))return false;const W=cv.width,H=cv.height,k=Math.max(W/im.width,H/im.height),m=Math.max(W,H);
+    full=ease(full,to,dt,4);cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k);cx.globalCompositeOperation='destination-out';
+    spot(W*.64,H*.42,m*(.13+full*1.4),1);                                             // a resting window, so the idea shows before anyone moves
+    for(const t of trail){t.life-=dt*.8;if(t.life>0)spot(t.x*W,t.y*H,m*.1*Math.sqrt(t.life),1)}trail=trail.filter(t=>t.life>0);dirty=false;return trail.length>0||full!==to});
+}
+for(const box of $$('.falls')){const b=box.querySelector('[data-drop]'),words=[b.textContent,b.dataset.back||'Tidy up'];let M,eng,parts=null,grip=null;
+  for(const h of $$('[data-falls=letters]',box)){h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map(w=>`<span aria-hidden="true" style="white-space:nowrap">${[...w].map(c=>`<span class="letter">${c}</span>`).join('')}</span>`).join(' ');h.removeAttribute('data-falls')}
+  b.onclick=async()=>{b.textContent=words[parts?0:1];
+    if(parts){box.classList.add('tidy');for(const p of parts)p.e.style.transform='';parts=null;return}
+    M??=(await import('https://cdn.jsdelivr.net/npm/matter-js@0.20.0/+esm')).default;box.classList.remove('tidy');
+    const o=box.getBoundingClientRect(),W=o.width,H=o.height,wall={isStatic:true};eng=M.Engine.create();
+    parts=$$('[data-falls],.letter',box).map(e=>{e.classList.add('piece');const r=e.getBoundingClientRect(),x=r.left-o.left+r.width/2,y=r.top-o.top+r.height/2,opt={restitution:.35,friction:.4,angle:0},round=getComputedStyle(e).borderRadius==='50%';
+      const body=round?M.Bodies.circle(x,y,r.width/2,opt):M.Bodies.rectangle(x,y,r.width,r.height*(e.className.includes('letter')?.72:1),opt);M.Body.setAngularVelocity(body,(Math.random()-.5)*.12);return{e,body,x,y}});
+    M.Composite.add(eng.world,[...parts.map(p=>p.body),M.Bodies.rectangle(W/2,H+50,W*2,100,wall),M.Bodies.rectangle(-50,0,100,H*4,wall),M.Bodies.rectangle(W+50,0,100,H*4,wall)]);
+    if(calm.matches)for(let i=0;i<400;i++)M.Engine.update(eng,16);wake()};
+  const spot=e=>{const o=box.getBoundingClientRect();return{x:e.clientX-o.left,y:e.clientY-o.top}};
+  box.addEventListener('pointerdown',e=>{if(!parts||e.target===b)return;const p=spot(e),hit=M.Query.point(parts.map(q=>q.body),p)[0];if(!hit)return;grip=M.Constraint.create({pointA:p,bodyB:hit,pointB:{x:p.x-hit.position.x,y:p.y-hit.position.y},stiffness:.15,length:0});M.Composite.add(eng.world,grip);wake()});
+  addEventListener('pointermove',e=>{if(grip){grip.pointA=spot(e);wake()}});addEventListener('pointerup',()=>{if(grip){M.Composite.remove(eng.world,grip);grip=null}});
+  jobs.push(dt=>{if(!parts||!seen(box))return false;M.Engine.update(eng,Math.min(20,dt*1000||16));let busy=!!grip;for(const p of parts){const q=p.body;p.e.style.transform=`translate(${q.position.x-p.x}px,${q.position.y-p.y}px) rotate(${q.angle}rad)`;if(q.speed>.15)busy=true}return busy});
+}
+{const L=$$('.jelly img');let y0=scrollY,bend=0,sp=0,was=0;const xs=Array.from({length:13},(_,i)=>i/12);
+jobs.push(dt=>{const v=(scrollY-y0)/Math.max(dt,.008);y0=scrollY;if(calm.matches||!L.length)return false;const to=clamp(v/45,-44,44);
+  sp+=((to-bend)*190-sp*13)*dt;bend+=sp*dt;if(Math.abs(bend)+Math.abs(sp)<.15&&!to)bend=sp=0;if(bend===was)return !!to;was=bend;
+  for(const e of L){if(!seen(e))continue;if(!bend){e.style.clipPath=e.style.transform='';continue}const h=e.offsetHeight,b=clamp(bend,-h*.08,h*.08),k=Math.abs(b),curve=x=>b*Math.sin(Math.PI*x);
+    e.style.transform=`translateY(${b*.35}px) scaleY(${1+2*k/h})`;const s=1+2*k/h;                 // slightly taller, so the bent edge always has picture behind it
+    e.style.clipPath=`polygon(${[...xs.map(x=>`${x*100}% ${(k+curve(x))/s}px`),...xs.toReversed().map(x=>`${x*100}% ${h-(k-curve(x))/s}px`)]})`}return true});}
+for(const s of $$('.road')){const t=s.querySelector('.tilt'),l=s.querySelector('.lane');s.style.setProperty('--stages',l.children.length);let c=0;
+  jobs.push(dt=>{if(calm.matches){t.style.transform=l.style.transform='';return false}if(!seen(s))return false;const to=progress(s);c=ease(c,to,dt,8);const a=clamp(c/.16),lie=a*a*(3-2*a);
+    t.style.transform=`rotateX(${lie*64}deg)`;l.style.transform=`translateY(${clamp((c-.1)/.9)*(l.children.length-1)*innerHeight*1.02}px)`;return c!==to});
+}
+for(const s of $$('.tunnel')){const tube=s.querySelector('.tube'),P=s.dataset.pics.split(' '),R=9,N=10,vm=()=>Math.max(innerWidth,innerHeight)/100;let c=-1;
+  const rings=Array.from({length:R},(_,r)=>{const d=document.createElement('div');d.innerHTML=Array.from({length:N},(_,i)=>(i*3+r*5)%7===0?'':`<img src="${P[(i+r*3)%P.length]}" alt="" loading="lazy" style="transform:rotateZ(${i*360/N+r*13}deg) translateY(-60vmax) rotateX(-90deg)">`).join('');tube.append(d);return d});   // a few gaps let the dark through
+  jobs.push(dt=>{if(!seen(s))return false;const to=calm.matches?.15:progress(s);if(c<0)c=to;const moving=c!==to;c=ease(c,to,dt,6);const go=c*(R-3)*44;
+    rings.forEach((d,r)=>{const z=go-r*44;d.style.transform=`translateZ(${z*vm()}px) rotateZ(${c*50*(r%2?1:-1)}deg)`;d.style.visibility=z>40?'hidden':'';d.style.setProperty('--o',clamp(1.15+z/230))});return moving});
+}
+for(const s of $$('.spiral')){const t=document.createElement('div');t.className='turn';t.append(...s.children);s.append(t);const L=$$('img',t),n=L.length;let pos=0,to=0,down=null,v=0,first=true;for(const e of L)e.draggable=false;
+  s.addEventListener('pointerdown',e=>{down={x:e.clientX,to};v=0});addEventListener('pointermove',e=>{if(!down)return;const n=down.to-(e.clientX-down.x)/90;v=n-to;to=n;wake()});addEventListener('pointerup',()=>{if(down){to+=v*8;down=null;wake()}});addEventListener('pointercancel',()=>down=null);
+  s.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){to+=d;e.preventDefault();wake()}});new ResizeObserver(()=>{first=true;wake()}).observe(s);
+  jobs.push(dt=>{if(!first&&(pos===to||!seen(s)))return false;pos=ease(pos,to,dt,6);first=false;const r=Math.min(s.clientWidth*.36,430),step=s.clientHeight*.075;
+    L.forEach((e,i)=>{const k=(((i-pos)%n)+n*1.5)%n-n/2,a=k*.72;e.style.transform=`translateY(${k*step}px) rotateY(${a}rad) translateZ(${r}px)`;e.style.opacity=.42+.58*clamp((Math.cos(a)+.35)/.7)});return pos!==to});
+}
+document.fonts.ready.then(()=>{for(const s of $$('.door')){const v=s.querySelector('svg'),pic=s.querySelector('img'),ins=s.querySelector('.inside'),id='m'+Math.random().toString(36).slice(2);let c=progress(s),W,H,x,y,first=true;
+  v.innerHTML=`<mask id="${id}" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><text text-anchor="middle">${s.dataset.word}</text></mask><rect width="100%" height="100%" fill="var(--paper)" mask="url(#${id})"/>`;const t=v.querySelector('text');
+  new ResizeObserver(()=>{W=v.clientWidth;H=v.clientHeight;t.removeAttribute('transform');t.style.fontSize='100px';t.style.fontSize=100*W*.86/t.getComputedTextLength()+'px';t.setAttribute('x',W/2);t.setAttribute('y',H/2);
+    const b=t.getExtentOfChar(+s.dataset.into),f=parseFloat(t.style.fontSize);t.setAttribute('y',H/2+f*.35);x=b.x+b.width/2;y=H/2;first=true;wake()}).observe(v);
+  jobs.push(dt=>{if(!W||!seen(s))return false;const to=calm.matches?0:progress(s),was=c;c=ease(c,to,dt,8);if(c===was&&!first)return c!==to;first=false;const p=clamp(c/.72),k=Math.pow(160,p*p);
+    t.setAttribute('transform',`translate(${x+(W/2-x)*p} ${y}) scale(${k}) translate(${-x} ${-y})`);v.style.visibility=p>=1?'hidden':'';pic.style.transform=`scale(${1.18-.18*p})`;ins.style.opacity=calm.matches?1:clamp((c-.7)/.12);return c!==to})}wake()});
+
+// uses calm, seen, ease, jobs, wake from website.md
+const smooth=x=>(x=clamp(x))*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
+const sec=document.querySelector('.stage'),cv=sec.querySelector('canvas'),acts=[...sec.querySelectorAll('.words>*')];
+// where we are, in acts: 1.5 is halfway from the second to the third. Each act holds still for a while, then changes over
+const actNow=()=>{let i=0;while(i<acts.length-1&&acts[i+1].getBoundingClientRect().top<=0)i++;if(i===acts.length-1)return i;const r=acts[i].getBoundingClientRect();return i+smooth((-r.top/r.height-.3)/.7)};
+// one value, or one row of values, per act, read at any moment between them
+const at=(K,a)=>{const i=Math.min(K.length-2,Math.floor(a)),t=a-i;return Array.isArray(K[i])?K[i].map((v,j)=>mix(v,K[i+1][j],t)):mix(K[i],K[i+1],t)};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const paint=a=>{   // --first fades the name
+  for(const e of acts){const y=e.getBoundingClientRect().top/innerHeight;e.firstElementChild.style.opacity=Math.min(clamp((.55-y)*3),clamp((y+.42)*5))}};   // words are gone before they cross the picture
+let act=actNow(),dirty=true,show=null;   // `show` is set once 3D has loaded; colours and words work without it
+jobs.push(dt=>{if(!seen(sec)||document.hidden)return false;const to=calm.matches?Math.round(actNow()):actNow(),was=act;act=ease(act,to,dt,7);paint(act);
+  if(act!==was||dirty){show?.(act);dirty=false}return act!==to});
+wake();
+
+try{ // the words are already on the page; if 3D fails, the page still works
+const T=await import('three'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+r.toneMapping=T.NeutralToneMapping;                       // keeps product and brand colours true; ACES washes them out
+r.shadowMap.enabled=true;
+const s=new T.Scene(),pm=new T.PMREMGenerator(r);
+s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.55;pm.dispose();   // reflections: metal is black without this
+const c=new T.PerspectiveCamera(28,1,.1,60);c.position.z=10;   // a long lens looks like product photography
+const key=new T.DirectionalLight('#fff1d6',3.4);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.03;s.add(key);
+const world=new T.Group();s.add(world);
+
+const kinds=[['Mild','#f0a500','#fff4d6','#7a3b00','#d98200'],['Hot','#e2431e','#fff4d6','#b32207','#a3240c'],['Dark','#4a0d1c','#1d0a0f','#ff8a5c','#2a0a08']].map(([name,ground,paper,ink,liquid])=>({name,ground,liquid,label(x,w,h){x.fillStyle=paper;x.fillRect(0,0,w,h);x.fillStyle=ink;x.fillRect(0,0,w,26);x.fillRect(0,h-26,w,26);x.textAlign='center';x.font='900 250px Anybody';x.fillText(name,w/2,h*.56);x.font='600 62px Instrument';x.fillText('PEPPER SAUCE  150 ml',w/2,h*.75);x.fillText('Shake it. Keep it cool.',w*.02+230,h*.5)}}));
+await Promise.all([document.fonts.load('900 40px Anybody'),document.fonts.load('600 40px Instrument')]);
+const bottle=new T.Group();world.add(bottle);const V=(...a)=>a.map(p=>new T.Vector2(...p));
+let liquid;bottle.add(new T.Mesh(new T.LatheGeometry(V([0,-1.6],[.5,-1.6],[.56,-1.55],[.58,-1.45],[.58,.45],[.55,.62],[.42,.86],[.25,1.02],[.2,1.15],[.2,1.35],[0,1.35]),80),liquid=new T.MeshPhysicalMaterial({color:'#d98200',roughness:.12,clearcoat:1})));
+const cap=new T.Mesh(new T.CylinderGeometry(.24,.25,.42,48),new T.MeshStandardMaterial({color:'#17110f',roughness:.5}));cap.position.y=1.42;bottle.add(cap);
+const band=new T.Mesh(new T.CylinderGeometry(.592,.592,1.4,90,1,true,-Math.PI*.8+0,Math.PI*1.6),new T.MeshStandardMaterial({roughness:.6}));band.position.y=-.55;bottle.add(band);bottle.traverse(o=>o.castShadow=true);
+// kinds: [{name,ground,liquid,label}] ; label(ctx,w,h) draws it. bottle: a Group. liquid: the material of what is inside. band: its label mesh, a CylinderGeometry whose picture faces the viewer at rotation 0
+const pics=kinds.map(k=>{const q=document.createElement('canvas');q.width=2048;q.height=768;k.label(q.getContext('2d'),q.width,q.height);const x=new T.CanvasTexture(q);x.colorSpace=T.SRGBColorSpace;x.anisotropy=8;return x});
+const wash=sec.querySelector('.wash'),name=sec.querySelector('.name');let now=-1;      // .wash: an empty box filling .stick, before the name
+const turnTo=a=>{const i=Math.min(kinds.length-1,Math.floor(a)),t=a-i,k=t>=.5?i+1:i;       // half way round, only the back of the label shows
+  bottle.rotation.y=t*Math.PI*2;if(k!==now){now=k;liquid.color.set(kinds[k].liquid);band.material.map=pics[k];band.material.needsUpdate=true;name.textContent=kinds[k].name}
+  sec.style.setProperty('--ground',kinds[i].ground);wash.style.background=kinds[Math.min(i+1,kinds.length-1)].ground;wash.style.clipPath=`circle(${clamp((t-.2)/.6)*120}% at 50% 50%)`;name.style.opacity=Math.abs(t-.5)*2};
+
+// after the 3D has loaded: per act [side, up, size, spin, tilt]; side and up are fractions of the view
+const VH=2*c.position.z*Math.tan(c.fov*Math.PI/360),wide=[[0,-.02,.86,0,0],[0,-.02,.86,0,0],[0,-.02,.86,0,0]],tall=[[0,.04,.62,0,0],[0,.04,.62,0,0],[0,.04,.62,0,0]];
+const size0=new T.Box3().setFromObject(world).getSize(new T.Vector3()).y,v=new T.Vector3();
+// labels: <span class="tag" data-at="x,y,z" data-act="1">Sweet white pulp</span> inside .stick, pointing at a place on the model
+const tags=[...sec.querySelectorAll('.tag')].map(e=>({e,act:+e.dataset.act,p:new T.Vector3(...e.dataset.at.split(',').map(Number))}));
+show=a=>{const w=cv.clientWidth,h=cv.clientHeight,small=w/h<.95,[x,y,size,spin,tilt]=at(small?tall:wide,a);
+  world.scale.setScalar(size*VH/size0*(small?1:Math.min(1,c.aspect/1.7)));world.position.set(x*VH*c.aspect,y*VH,0);world.rotation.set(tilt*.6,spin,-tilt);
+  turnTo(a);
+  world.updateMatrixWorld();
+  for(const g of tags){v.copy(g.p).applyMatrix4(world.matrixWorld).project(c);g.e.style.opacity=clamp(1-Math.abs(a-g.act)*7);g.e.style.transform=`translate(${Math.min((v.x+1)/2*w+84,w-g.e.offsetWidth-12)}px,${(1-v.y)/2*h-13}px)`}
+  r.render(s,c)};
+dirty=true;wake();   // also set dirty and wake() in the ResizeObserver
+
+new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix();dirty=true;wake()}).observe(cv);
+}catch(e){console.error('3D unavailable',e.message)}
+window.READY=true;
+</script></body></html>
