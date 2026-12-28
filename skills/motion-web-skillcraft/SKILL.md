@@ -48,7 +48,62 @@ Write these down in five lines before any code. Generic work comes from skipping
 
 Words: say what the thing is and does, in the customer's language. Never invent testimonials, clients, awards or results. Mark made-up sample facts as samples.
 
-Looks that read as machine-made; avoid them unless the person asks: purple-to-blue gradients, dark navy or black with one neon accent, cream with a serif and terracotta, glass cards everywhere, three equal icon cards under a centred hero, emoji as icons, tiny tracked capitals above every heading, one coloured word in the headline, floating blobs, and every section fading up the same way.
+### When the request is vague
+
+"Make me a website for my coffee shop" is a normal request, not a reason for a generic page. Do not send back a questionnaire, and do not build the first thing that comes to mind, because that is what every other AI builds. Fill the gaps yourself:
+
+1. **Use what exists**: files, links, earlier messages, their current site or social pages. Real names, photos, prices and words beat anything invented.
+2. **Name the default, then ban it.** Write one line on what a typical AI page for this would be ("brown and cream, latte photo, *Elevate your coffee experience*, three icon cards"). None of it may appear.
+3. **Say who visits and the one thing they came for.** A café visitor wants to know what to drink, when it is open and where it is. The page does that first.
+4. **List five true, particular things about the subject**: its materials, tools, measurements, sounds, habits, the words its people use. "A cortado is half milk, a latte is mostly milk."
+5. **Turn one of them into the picture and the signature move.** That fact became a big glass that refills as you go through the drinks. Think of three such ideas from different facts and take the one that could belong to nobody else.
+6. **Take colours from the subject's world, but not its obvious one**: the colour beside it, behind it, or opposite it. Coffee brown looks rich on light blue and dull on cream.
+7. **Write real copy.** Fill unknown facts with believable samples, mark them as samples once on the page, and list for the person what to replace.
+
+Then build, and tell them the idea in one line with the biggest assumption you made. Ask first only if a wrong guess would waste the whole job, and then one question. Do not reuse the look of an earlier project or of this skill's samples.
+
+**No photos?** Draw the subject as a large, simple, accurate illustration, model it in 3D, or make the type the picture. An image tool the person already has is fine too. Never ship grey boxes, a stock-looking photo passed off as their shop, or abstract blobs.
+
+### The unslop pass
+
+Slop is what is left when nobody decided anything: every part is there because pages usually have it. So **take away first, then let the subject decide**. Run these eight edits on every first screen:
+
+| Generic | Do this |
+|---|---|
+| Three feature cards under the hero | Remove them. Say the one fact that matters where it is needed |
+| A pastel or blue gradient behind everything | A ground that belongs to the subject. If there is a photo, continue its own background to the edges, so the box around it disappears |
+| The product small, in a rounded box with badges floating on it | Remove box and badges. Make the subject the biggest thing on the screen |
+| A slogan ("Unleash your full potential") | The name of the thing, set large. Get contrast from weight and size inside the line, not from recolouring a phrase |
+| Home, About, Products, Contact | Words only this site would use (Specifications, Fit guide, Bag), quietly set, with one thin rule below |
+| Price and facts in a list | Put them on the picture, beside the part they describe |
+| "Shop now" next to "Learn more" | One button that names exactly what happens ("Add to bag") |
+| Empty space at the bottom, or more cards | Something useful: a slider through the range, a place in the set, opening hours |
+
+Also out unless asked for: gradient text, purple-to-blue, near-black with one neon accent as a reflex, cream with a serif and terracotta, glass panels, emoji as icons, a small label above every heading, everything centred, blobs, the same fade-up on every section, invented ratings and "trusted by" logos.
+
+**Swap test**: put a competitor's name on the page. If it still fits, the page says nothing yet; go back to step 4. **Squint test**: blur the first screen. One thing should clearly win.
+
+**Automatic check**: run this in the browser console, or with `page.evaluate`, on the finished page. Each result is something to look at, not a verdict: keep it only if you can say why this subject needs it. An empty list does not make a page good.
+
+```js
+(()=>{const q=(s,r=document)=>[...r.querySelectorAll(s)].filter(e=>e.getClientRects().length),cs=e=>getComputedStyle(e),txt=e=>e.innerText.trim(),box=e=>e.getBoundingClientRect(),out=[],say=(bad,what)=>bad&&out.push(what);
+const h1=q('h1')[0],hero=h1?.closest('section,header')||document.body,H=innerHeight,W=innerWidth,filled=e=>{const s=cs(e);return s.backgroundColor!=='rgba(0, 0, 0, 0)'||parseFloat(s.borderTopWidth)>0};
+say(q('h1,h2,h1 *,h2 *').some(e=>cs(e).webkitBackgroundClip==='text'),'gradient text');
+say(h1&&q('*',h1).some(e=>cs(e).color!==cs(h1).color&&cs(e).fontWeight===cs(h1).fontWeight),'one headline phrase just recoloured');
+say(q('h1,h2').filter(h=>{const p=h.previousElementSibling;return p&&txt(p).length>0&&txt(p).length<40&&parseFloat(cs(p).fontSize)<=15}).length>0,'small label above a heading');
+say(q('div,ul').some(p=>{const k=[...p.children].filter(e=>e.getClientRects().length);return k.length===3&&k.every(e=>filled(e)&&parseFloat(cs(e).borderTopLeftRadius)>5&&Math.abs(box(e).width-box(k[0]).width)<2&&txt(e).split(/\s+/).length<40)}),'three matching cards');
+say(q('*',hero).some(e=>cs(e).position==='absolute'&&filled(e)&&parseFloat(cs(e).borderTopLeftRadius)>5&&txt(e)&&txt(e).length<30),'badge floating on the hero picture');
+say(q('a,button',hero).filter(e=>filled(e)&&!e.closest('nav')&&txt(e).length>2).length>1,'more than one button in the hero');
+say(q('body,section,header,main').some(e=>/gradient/.test(cs(e).backgroundImage)&&box(e).width*Math.min(box(e).height,H)>W*H*.4),'large decorative gradient');
+say(q('*').filter(e=>cs(e).backdropFilter!=='none').length>1,'glass panels');
+say(q('nav a').filter(e=>/^(home|about( us)?|services|products|features|pricing|contact( us)?|testimonials)$/i.test(txt(e))).length>2,'menu that would fit any site');
+say(!q('img,svg,canvas,video').some(e=>{const r=box(e),w=Math.min(r.right,W)-Math.max(r.left,0),h=Math.min(r.bottom,H)-Math.max(r.top,0);return w>0&&h>0&&w*h>W*H*.25}),'no picture fills a quarter of the first screen');
+say(h1&&/^"?(inter|roboto|arial|helvetica|system-ui|-apple-system|poppins|times)/i.test(cs(h1).fontFamily),'default headline font');
+say(q('h1,h2,h3,li,button').some(e=>/\p{Extended_Pictographic}/u.test(txt(e))),'emoji as decoration');
+const m=document.body.innerText.match(/unleash|elevate|seamless|cutting[- ]edge|next level|unlock|empower|supercharge|game[- ]chang\w+|effortless\w*|transform your|full potential|more than just|crafted with|passion\w*|discover the|experience the|where \w+ meets \w+|perfect(ly)? (blend|crafted)/gi);
+say(m,'stock phrases: '+[...new Set((m||[]).map(x=>x.toLowerCase()))].join(', '));
+return out})()
+```
 
 **If the `ui-ux-pro-max` skill is installed**, run its search for candidate palettes, font pairs and UX rules (`--design-system` for a new project, `--domain ux` for one problem, `--stack` for framework rules). It matches on keywords, so treat results as candidates: a luxury watch query can return gaming fonts. Your five lines above win.
 
@@ -280,6 +335,7 @@ Look at real pictures of the work, not only the code. Fix what you see, and say 
 - [ ] No sideways scroll, console errors or missing files
 - [ ] Scrolling back up works; jumping by a menu link lands properly
 - [ ] With 3D blocked and with reduced motion, the page still makes sense
+- [ ] The unslop pass in section 2 is done, the automatic check is answered, and the swap test holds
 
 **Video**: the contact sheet, the first frame, both sides of every cut, and the last second.
 - [ ] First frame is not empty; no blank frame at a cut
@@ -388,4 +444,4 @@ Check each one with a mouse, on a phone, by keyboard and with reduced motion. Th
 
 ## Credits
 
-Written for this skill, building on ideas from UI UX Pro Max by Next Level Builder (MIT) and Motion Design Skill by LottieFiles (MIT). The list of seven details follows a reel by @li.on.ai on Instagram; the code is our own. three.js is MIT. GSAP is free, including for commercial sites, under its own no-charge licence.
+Written for this skill, building on ideas from UI UX Pro Max by Next Level Builder (MIT) and Motion Design Skill by LottieFiles (MIT). The list of seven details follows a reel by @li.on.ai on Instagram; the eight unslop edits follow one by @pierredelcourr. The code is our own. three.js is MIT. GSAP is free, including for commercial sites, under its own no-charge licence.
