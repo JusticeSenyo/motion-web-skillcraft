@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seven web details</title><meta name="claude:search" content="Test page showing website motion details that respond to scroll and pointer: section transitions, page transitions, parallax, stacking cards, zooming picture wall, letters that thicken, picture ring and card edge light. Marigold and oxblood.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400..700&display=swap"><style>
+*{box-sizing:border-box;min-width:0}body{margin:0;overflow-x:clip;background:#f7b500;color:#3d0a16;font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:Anybody,"Arial Black",sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}h1,h2{font-size:clamp(2.3rem,6vw,5.6rem);font-stretch:115%}h3{font-size:1.5rem}
+p{margin:0;max-width:44ch}a{color:inherit}img{display:block;max-width:100%}ul{list-style:none;margin:0;padding:0}:focus-visible{outline:3px solid #c2213b;outline-offset:4px}
+section{padding:12vh max(5vw,20px)}.full{min-height:100svh;display:grid;align-content:center;gap:22px}
+nav{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;gap:28px;padding:18px max(5vw,20px);font-weight:700}nav a{padding:10px 0;text-decoration:none}
+.gold{background:#f7b500}.ox{background:#3d0a16;color:#fff3d1}.red{background:#c2213b;color:#fff}.pale{background:#fff3d1}
+.stack li{background:#3d0a16;color:#fff3d1;border-radius:22px;padding:34px;min-height:46vh;margin-bottom:9vh;display:grid;align-content:space-between;gap:30px}.stack li:nth-child(2){background:#c2213b}.stack li:nth-child(3){background:#f7b500;color:#3d0a16}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center}.frame{height:62vh;border-radius:18px}
+.picks a{display:block;text-decoration:none;font:800 clamp(2rem,5vw,4.4rem)/1.12 Anybody,sans-serif}
+[data-near]{font-weight:normal;font-variation-settings:"wght" 300;font-size:clamp(3rem,12.5vw,12rem);font-stretch:100%}[data-near] span{display:inline-block;font-variation-settings:"wght" 300}
+.ring{height:240vh;padding:0}.ring>div{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px}.ring h2{max-width:12ch;font-size:clamp(2rem,4.4vw,4rem)}.ring img{position:absolute;left:50%;top:50%;width:clamp(96px,15vw,220px);aspect-ratio:1;object-fit:cover;border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:40px}.glow{--light:#f7b500;background:#52101f;border-radius:18px;padding:28px;min-height:190px;display:grid;align-content:space-between}
+.btn{justify-self:start;display:inline-block;margin-top:34px;padding:14px 26px;border-radius:99px;background:#f7b500;color:#3d0a16;font-weight:700;text-decoration:none}
+@media(max-width:760px){.two{grid-template-columns:1fr}.frame{height:44vh}}
+/* 1 section handover: the old section waits while the next one arrives over it. --p runs 0..1 as it arrives */
+.hold{position:sticky;top:0;min-height:100svh}                 /* only for sections that fit one screen */
+.over{position:relative;z-index:1;--p:1}
+.over.curve::before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:16vh;background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;transform:scaleY(calc(1 - var(--p)));transform-origin:bottom}
+.over.tilt{transform:rotate(calc((1 - var(--p))*5deg));transform-origin:0 0}
+.over .pixels{position:absolute;inset:auto 0 calc(100% - 1px);display:grid;grid-template-columns:repeat(16,1fr)}
+.over .pixels i{aspect-ratio:1;background:var(--c)}
+/* 2 page transitions: plain links between pages of one site; other browsers just load the page */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:leave .55s cubic-bezier(.7,0,.2,1) both}
+::view-transition-new(root){animation:arrive .55s cubic-bezier(.7,0,.2,1) both}
+@keyframes leave{to{transform:translateY(-22vh);filter:brightness(.45)}}
+@keyframes arrive{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+}
+/* 3 parallax: a picture drifts inside its frame */
+.frame{overflow:hidden}.frame>[data-depth]{display:block;width:100%;height:100%;object-fit:cover;scale:1.25}
+/* 4 scroll animation: cards stack beside a title that stays */
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+.stack>h2{position:sticky;top:16vh}.stack li{position:sticky;top:calc(14vh + var(--i)*14px)}
+.zoom{height:260vh}.zoom>div{position:sticky;top:0;height:100svh;overflow:hidden}
+.zoom>div>div{height:100%;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:1.2vw}
+.zoom img{width:100%;height:100%;min-height:0;object-fit:cover}
+/* 5 cursor: a list that dims around the chosen line and shows its picture */
+.picks a{transition:opacity .2s}.picks:is(:hover,:focus-within) a:not(:hover,:focus-visible){opacity:.35}
+/* 7 micro: light follows the pointer round a card's edge; a label rolls */
+.glow{position:relative;--x:50%;--y:50%}
+.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:radial-gradient(220px at var(--x) var(--y),var(--light),transparent);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .25s;pointer-events:none}
+.glow:is(:hover,:focus-within)::after{opacity:1}
+.roll{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.4;height:1.4em}
+.roll span{display:block;transition:transform .3s cubic-bezier(.2,0,0,1)}.roll span::after{content:attr(data-t);display:block}
+:is(a,button):is(:hover,:focus-visible) .roll span{transform:translateY(-50%)}
+@media(prefers-reduced-motion:reduce){.over.curve::before,.over .pixels{display:none}.roll span{transition:none}}
+@media(max-width:760px){.stack{grid-template-columns:1fr}.stack>h2{position:static}}
+</style></head><body><nav aria-label="Main"><a href="index.html"><span class="roll"><span data-t="Details">Details</span></span></a><a href="next.html"><span class="roll"><span data-t="Next page">Next page</span></span></a></nav><main>
+<div><section class="full gold hold"><h1>Seven details, working</h1><p>A test page for the skill. Scroll, hover, and follow the menu link.</p></section>
+<section class="full ox over curve"><h2>A curve that flattens as it lands</h2><p>The section behind waits while this one arrives.</p></section></div>
+<div><section class="full pale hold"><h2>Paper, before the tilt</h2></section><section class="full red over tilt"><h2>A sheet laid down at an angle</h2><p>It straightens by the time you read it.</p></section></div>
+<div><section class="full gold hold"><h2>Solid, before the blocks</h2></section><section class="full ox over" style="--c:#3d0a16"><div class="pixels" aria-hidden="true"></div><h2>Blocks that drop into place</h2><p>The edge breaks up, then closes.</p></section></div>
+<section class="pale two"><div class="frame"><img src="img/w35.webp" alt="Rows of gold pegs in a wave" data-depth=".1"></div><div><h2>Depth in a frame</h2><p>The picture moves a little slower than the page.</p></div></section>
+<section class="pale stack"><h2>One title, three steps</h2><ul><li style="--i:0"><h3>Charge it</h3><p>About two hours from empty.</p></li><li style="--i:1"><h3>Put it down</h3><p>Anywhere in the room will do.</p></li><li style="--i:2"><h3>Play something</h3><p>The sound goes out in a circle.</p></li></ul></section>
+<section class="zoom ox" style="padding:0"><div><div><img src="img/w05.webp" alt="" ><img src="img/w20.webp" alt="" ><img src="img/w50.webp" alt="" ><img src="img/w65.webp" alt="" ><img src="img/whole.webp" alt="" ><img src="img/w80.webp" alt="" ><img src="img/w35.webp" alt="" ><img src="img/apart.webp" alt="" ><img src="img/w20.webp" alt="" ></div></div></section>
+<section class="gold full"><h2 data-near>Come closer</h2><p>Letters thicken near the pointer.</p></section>
+<section class="pale two"><ul class="picks" data-show="pick"><li><a href="next.html" data-img="img/whole.webp">Whole</a></li><li><a href="next.html" data-img="img/apart.webp">Apart</a></li><li><a href="next.html" data-img="img/w20.webp">Loud</a></li></ul><img id="pick" src="img/whole.webp" alt="" style="height:60vh;width:100%;object-fit:cover;border-radius:18px"></section>
+<section class="ring gold"><div><img src="img/w05.webp" alt="" ><img src="img/w20.webp" alt="" ><img src="img/whole.webp" alt="" ><img src="img/w50.webp" alt="" ><img src="img/w65.webp" alt="" ><img src="img/apart.webp" alt="" ><img src="img/w80.webp" alt="" ><h2>Pictures make an entrance</h2></div></section>
+<section class="ox"><h2>Small reactions</h2><div class="cards"><div class="glow"><h3>Edge light</h3><p>It follows the pointer round the card.</p></div><div class="glow"><h3>Rolling label</h3><p>The menu words turn over.</p></div><div class="glow"><h3>Calm default</h3><p>Nothing here is needed to use the page.</p></div></div><a class="btn" href="next.html"><span class="roll"><span data-t="Go to the next page">Go to the next page</span></span></a></section>
+</main><script type="module">
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+// 0 when the section top reaches the viewport top, 1 when its bottom reaches the viewport bottom
+const progress=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))};
+const seen=el=>{const r=el.getBoundingClientRect();return r.bottom>-innerHeight*.5&&r.top<innerHeight*1.5};
+const jobs=[];let raf=0,last=0;                       // each job(dt) returns true while it still needs frames
+const tick=now=>{const dt=Math.min(.05,(now-last)/1000||.016);last=now;let busy=false;for(const j of jobs)if(j(dt))busy=true;raf=busy?requestAnimationFrame(tick):0};
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);calm.addEventListener('change',wake);
+// frame-rate independent smoothing; snaps under reduced motion
+const ease=(cur,to,dt,k=9)=>calm.matches||Math.abs(to-cur)<.0004?to:cur+(to-cur)*(1-Math.exp(-k*dt));
+// uses calm, seen, ease, jobs, wake, progress from section 3
+const $$=(q,r=document)=>[...r.querySelectorAll(q)],clamp=x=>Math.min(1,Math.max(0,x)),mouse=matchMedia('(hover:hover) and (pointer:fine)');
+// 1 handover: --p is 0 as the section's top enters the screen, 1 when it reaches the top. Rows of pixels drop away as it lands
+for(const e of $$('.over .pixels'))e.innerHTML='<i></i>'.repeat(64);
+const over=$$('.over').map(e=>[e,$$('.pixels i',e).map((n,i)=>[n,(3-(i>>4))*.16+((i*7919)%97)/97*.75])]);
+jobs.push(()=>{for(const [e,px] of over){const p=calm.matches?1:clamp(1-(e.offsetTop-scrollY)/innerHeight);e.style.setProperty('--p',p);for(const [n,cut] of px)n.style.visibility=cut<(1-p)*1.2?'':'hidden'}return false});
+// 3 parallax: depth .04 to .12; pictures only, never text people read
+const deep=$$('[data-depth]');
+jobs.push(()=>{for(const e of deep){const r=e.parentElement.getBoundingClientRect();e.style.translate=calm.matches?'none':`0 ${((r.top+r.height/2-innerHeight/2)*-e.dataset.depth).toFixed(1)}px`}return false});
+// 4 a wall of pictures closes in on its middle one
+for(const z of $$('.zoom'))jobs.push(()=>{if(seen(z)){const g=z.firstElementChild.firstElementChild,p=calm.matches?0:progress(z);g.style.transform=`scale(${1+p*p*(3-2*p)*2.1})`}return false});
+// 5 letters thicken near the pointer (needs a variable font); screen readers get the whole word from aria-label
+for(const h of $$('[data-near]')){h.setAttribute('aria-label',h.textContent);h.innerHTML=[...h.textContent].map(c=>`<span aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
+  const L=$$('span',h).map(e=>({e,w:0,to:0}));
+  const aim=(x,y)=>{for(const l of L){const r=l.e.getBoundingClientRect();l.to=clamp(1-Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)/(innerWidth*.16))}wake()};
+  h.addEventListener('pointermove',e=>{if(mouse.matches&&!calm.matches)aim(e.clientX,e.clientY)});h.addEventListener('pointerleave',()=>{for(const l of L)l.to=0;wake()});
+  jobs.push(dt=>{let busy=false;for(const l of L){if(l.w===l.to)continue;l.w=ease(l.w,l.to,dt,10);l.e.style.fontVariationSettings=`"wght" ${Math.round(300+l.w*600)}`;busy=true}return busy})}
+for(const u of $$('.picks')){const im=document.getElementById(u.dataset.show);for(const a of $$('a',u))for(const ev of['pointerenter','focus'])a.addEventListener(ev,()=>{im.src=a.dataset.img})}
+// 6 media entrance: pictures travel from beyond the edges to a ring round the headline
+for(const s of $$('.ring')){const k=$$('img',s);  // on tall screens they gather above and below, clear of the words
+  jobs.push(()=>{if(!seen(s))return false;const p=calm.matches?1:progress(s),t=1-(1-clamp(p*1.35))**3;
+  k.forEach((e,i)=>{const a=(i/k.length)*Math.PI*2+.5+(1-t)*.9,d=1+(1-t)*1.6,q=Math.sin(a),y=innerHeight>innerWidth?(q<0?-1:1)*(25+13*Math.abs(q)):35*q;e.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*36*d}vw,${y*d}vh)`});return false})}
+// 7 light at the card's edge
+for(const c of $$('.glow'))c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+wake();
+</script></body></html>
